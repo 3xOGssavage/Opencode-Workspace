@@ -19,7 +19,7 @@ $ErrorActionPreference = "Stop"
 $WorkspaceRoot  = Split-Path $PSScriptRoot -Parent
 $EXPECTED_OC    = Join-Path $WorkspaceRoot 'opencode.json'
 $EXPECTED_OCD   = $PSScriptRoot
-$PROJECTS_ROOT  = Join-Path $WorkspaceRoot 'Projects'
+$PROJECTS_ROOT  = 'F:\CD\Projects'  # shared home (post-move; was workspace-local 'Projects')
 
 $failures = 0
 

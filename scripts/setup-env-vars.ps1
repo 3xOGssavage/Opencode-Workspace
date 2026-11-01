@@ -14,12 +14,15 @@
      skill installs, provider logins).
 .NOTES
   Re-runnable. Overwrites env vars + global-config files each time.
+  -PathsOnly: run ONLY step 4 path normalization (root opencode.json + child
+  project configs). Skips env vars, global-config copy, npm install, prompts,
+  manual steps, and the member-notebook wipe. Safe for headless runs.
   -Member: teammate flow (safe-default identity, portable paths, blank notebook).
   Does NOT touch auth.json, mcp-auth.json, or any API-key env var.
 #>
 
 [CmdletBinding()]
-param([switch]$Member)
+param([switch]$Member, [switch]$PathsOnly)
 
 $ErrorActionPreference = 'Stop'
 $WorkspaceRoot = $PSScriptRoot | Split-Path -Parent
@@ -28,7 +31,7 @@ $homeDir = if ($env:HOME) { $env:HOME } else { $env:USERPROFILE }
 
 # Identity: one question, safe default = teammate (member). Owner answers yes.
 # Non-interactive shells can't answer: default to member (safe) instead of hanging.
-if (-not $Member) {
+if (-not $Member -and -not $PathsOnly) {
     try {
         $ans = Read-Host "Is this the owner's machine? (yes/no, default: no)"
         if ($ans -ne 'yes') { $Member = $true }
@@ -39,6 +42,7 @@ Write-Host "=== opencode workspace setup ===" -ForegroundColor Cyan
 Write-Host "Detected workspace: $WorkspaceRoot"
 Write-Host ""
 
+if (-not $PathsOnly) {
 # --- 1. Set 4 setup env vars (idempotent, portable) ---
 Write-Host "[1/5] Setting setup env vars..." -ForegroundColor Yellow
 $cfgPath = Join-Path $WorkspaceRoot 'opencode.json'
@@ -62,7 +66,9 @@ if ($IsWinOS) {
 }
 Write-Host "  OPENCODE_EXPERIMENTAL_BACKGROUND_...   = true"
 Write-Host ""
+} # end step 1 (skipped in PathsOnly mode)
 
+if (-not $PathsOnly) {
 # --- 2. Copy global-config files to ~/.config/opencode/ (idempotent) ---
 Write-Host "[2/5] Copying global-config to ~/.config/opencode/..." -ForegroundColor Yellow
 $TargetConfigDir = Join-Path (Join-Path $homeDir '.config') 'opencode'
@@ -78,7 +84,9 @@ if (-not (Test-Path $globalConfigSrc)) {
     }
 }
 Write-Host ""
+} # end step 2 (skipped in PathsOnly mode)
 
+if (-not $PathsOnly) {
 # --- 3. npm install in target config dir (idempotent) ---
 Write-Host "[3/5] Running npm install in $TargetConfigDir..." -ForegroundColor Yellow
 if (-not (Get-Command npm -ErrorAction SilentlyContinue)) {
@@ -97,6 +105,7 @@ if (-not (Get-Command npm -ErrorAction SilentlyContinue)) {
     }
 }
 Write-Host ""
+} # end step 3 (skipped in PathsOnly mode)
 
 # --- 4. Regex-replace absolute paths in opencode.json (PORTABILITY FIX) ---
 Write-Host "[4/5] Normalizing absolute paths in opencode.json..." -ForegroundColor Yellow
@@ -152,14 +161,27 @@ if (-not (Test-Path $opencodeJsonPath)) {
     } else {
         Write-Host "  Machine-specific paths already correct."
     }
+    # Child project configs: absolutize ../../.opencode skill paths so they
+    # survive the project moving out of the workspace tree (pilot: neodev-portal).
+    $wsDotJson = (Join-Path $WorkspaceRoot '.opencode') -replace '\\', '\\'
+    foreach ($childCfg in Get-ChildItem -Path (Join-Path (Join-Path $WorkspaceRoot 'Projects') '*\opencode.json') -File -ErrorAction SilentlyContinue) {
+        $ccRaw = Get-Content -LiteralPath $childCfg.FullName -Raw
+        $ccNew = [regex]::Replace($ccRaw, '\.\./\.\./\.opencode', { param($m) $wsDotJson })
+        $ccNew = $ccNew.Replace('\\.opencode/', '\\.opencode\')
+        if ($ccNew -cne $ccRaw) {
+            Set-Content -LiteralPath $childCfg.FullName -Value $ccNew -NoNewline
+            Write-Host "  Child config updated: $($childCfg.FullName)"
+        }
+    }
     # Member notebook: blank fresh memory (owner notes never ship).
-    if ($Member) {
+    if ($Member -and -not $PathsOnly) {
         $memTarget = Join-Path (Join-Path $WorkspaceRoot '.opencode') 'memory.jsonl'
         Set-Content -LiteralPath $memTarget -Value '{"name":"welcome","entityType":"note","observations":["Fresh member notebook. Owner notes were replaced on install."]}' -Encoding UTF8
         Write-Host "  Member notebook: blank fresh memory.jsonl written."
     }
 }
 Write-Host ""
+if (-not $PathsOnly) {
 # --- 5. Print manual steps (owner vs member) ---
 Write-Host "[5/5] Manual steps remaining (cannot be automated):" -ForegroundColor Yellow
 Write-Host ""
@@ -218,3 +240,4 @@ Write-Host ""
 Write-Host "=== Setup complete. Restart opencode for env vars to take effect. ===" -ForegroundColor Green
 Write-Host ""
 Write-Host "IMPORTANT: Restart any open opencode sessions so the new env vars are picked up." -ForegroundColor Cyan
+} # end step 5 (skipped in PathsOnly mode)
