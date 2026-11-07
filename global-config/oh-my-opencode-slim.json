@@ -42,46 +42,46 @@
     },
     "opencode-go": {
       "orchestrator": {
-        "model": "hcnsec/Kimi-K2.6",
+        "model": "opencode-go/muse-spark-1.3-contributor",
         "skills": ["*"],
         "mcps": ["*", "!context7"]
       },
       "oracle": {
-        "model": "hcnsec/Kimi-K2.6",
+        "model": "opencode-go/muse-spark-1.3-contributor",
         "variant": "max",
         "skills": ["simplify"],
         "mcps": []
       },
       "council": {
-        "model": "hcnsec/Kimi-K2.6",
+        "model": "opencode-go/muse-spark-1.3-contributor",
         "variant": "high",
         "skills": [],
         "mcps": []
       },
       "librarian": {
-        "model": "hcnsec/Kimi-K2.6",
+        "model": "opencode-go/muse-spark-1.3-contributor",
         "skills": [],
         "mcps": ["websearch", "context7", "gh_grep"]
       },
       "explorer": {
-        "model": "hcnsec/Kimi-K2.6",
+        "model": "opencode-go/muse-spark-1.3-contributor",
         "skills": [],
         "mcps": []
       },
       "designer": {
-        "model": "hcnsec/Kimi-K2.6",
+        "model": "opencode-go/muse-spark-1.3-contributor",
         "variant": "medium",
         "skills": [],
         "mcps": []
       },
       "fixer": {
-        "model": "hcnsec/Kimi-K2.6",
+        "model": "opencode-go/muse-spark-1.3-contributor",
         "variant": "high",
         "skills": [],
         "mcps": []
       },
       "observer": {
-        "model": "hcnsec/Kimi-K2.6",
+        "model": "opencode-go/muse-spark-1.3-contributor",
         "skills": [],
         "mcps": []
       }
