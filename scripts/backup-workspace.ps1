@@ -171,6 +171,16 @@ try {
     # 9. Return to main
     Step "checkout main" { git checkout main | Out-Null }
 
+    # 9b. Restore the working tree from the snapshot (Nov-1 lesson: the
+    #     checkout above replaces tracked files with main's older content,
+    #     silently discarding the in-progress work this run just archived.
+    #     Put the desk back exactly as found - staged, so it is visible
+    #     and loss-proof. Untracked files were never touched throughout.)
+    Step "restore working tree from snapshot $branchName" { git restore --source=$branchName --staged --worktree -- . | Out-Null }
+    if (-not $DryRun) {
+        Write-Host "  Working tree restored from $branchName - in-progress work is back (staged); review with git status" -ForegroundColor Green
+    }
+
     # 10. Event Log success entry (best-effort: skip silently if source isn't registered).
     #      "Windows PowerShell" source is registered by PS itself on first use, but if Event Log
     #      is locked or source missing, backup already succeeded (marker + push done) - don't fail.
