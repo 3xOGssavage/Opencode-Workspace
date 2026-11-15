@@ -7,6 +7,18 @@
       "owned_by": "OpenAI"
     },
     {
+      "id": "gpt-6.1-terra",
+      "object": "model",
+      "created": 1626777600,
+      "owned_by": "OpenAI"
+    },
+    {
+      "id": "hy4",
+      "object": "model",
+      "created": 1626777600,
+      "owned_by": "Hunyuan"
+    },
+    {
       "id": "kimi-k3.1-pro",
       "object": "model",
       "created": 1626777600,
@@ -17,6 +29,12 @@
       "object": "model",
       "created": 1626777600,
       "owned_by": "Moonshot AI"
+    },
+    {
+      "id": "crouton-alpha-free",
+      "object": "model",
+      "created": 1626777600,
+      "owned_by": "Stealth"
     },
     {
       "id": "minimax-m3.1-flash",
@@ -95,18 +113,6 @@
       "object": "model",
       "created": 1626777600,
       "owned_by": "OpenAI"
-    },
-    {
-      "id": "qwen3.8-flash-free",
-      "object": "model",
-      "created": 1626777600,
-      "owned_by": "Qwen"
-    },
-    {
-      "id": "qwen3.8-max-free",
-      "object": "model",
-      "created": 1626777600,
-      "owned_by": "Qwen"
     },
     {
       "id": "mistral-large-4-0",
@@ -295,16 +301,22 @@
       "owned_by": "intern-ai"
     },
     {
+      "id": "intern-s2-free",
+      "object": "model",
+      "created": 1626777600,
+      "owned_by": "intern-ai"
+    },
+    {
       "id": "glm-5.2",
       "object": "model",
       "created": 1626777600,
       "owned_by": "Z.AI"
     },
     {
-      "id": "intern-s2-free",
+      "id": "deepseek-v4-flash-vision-exp",
       "object": "model",
       "created": 1626777600,
-      "owned_by": "intern-ai"
+      "owned_by": "DeepSeek"
     },
     {
       "id": "deepseek-v4-pro-0813",
@@ -320,12 +332,6 @@
     },
     {
       "id": "deepseek-v4-flash-0731",
-      "object": "model",
-      "created": 1626777600,
-      "owned_by": "DeepSeek"
-    },
-    {
-      "id": "deepseek-v4-flash-vision-exp",
       "object": "model",
       "created": 1626777600,
       "owned_by": "DeepSeek"
@@ -661,12 +667,6 @@
       "owned_by": "Z.AI"
     },
     {
-      "id": "laguna-xs-2.1-free",
-      "object": "model",
-      "created": 1626777600,
-      "owned_by": "Poolside"
-    },
-    {
       "id": "gpt-5.5",
       "object": "model",
       "created": 1626777600,
@@ -713,12 +713,6 @@
       "object": "model",
       "created": 1626777600,
       "owned_by": "Moonshot AI"
-    },
-    {
-      "id": "laguna-s-2.1-free",
-      "object": "model",
-      "created": 1626777600,
-      "owned_by": "Poolside"
     },
     {
       "id": "qwen3.6-27b",
@@ -1255,6 +1249,24 @@
       "owned_by": "Qwen"
     },
     {
+      "id": "cc-glm-5",
+      "object": "model",
+      "created": 1626777600,
+      "owned_by": "Z.AI"
+    },
+    {
+      "id": "cc-glm-5-turbo",
+      "object": "model",
+      "created": 1626777600,
+      "owned_by": "Z.AI"
+    },
+    {
+      "id": "cloudflare-glm-5.2",
+      "object": "model",
+      "created": 1626777600,
+      "owned_by": "Z.AI"
+    },
+    {
       "id": "gemini-2.5-flash-image",
       "object": "model",
       "created": 1626777600,
@@ -1280,24 +1292,6 @@
     },
     {
       "id": "zai-glm-5-turbo",
-      "object": "model",
-      "created": 1626777600,
-      "owned_by": "Z.AI"
-    },
-    {
-      "id": "cc-glm-5",
-      "object": "model",
-      "created": 1626777600,
-      "owned_by": "Z.AI"
-    },
-    {
-      "id": "cc-glm-5-turbo",
-      "object": "model",
-      "created": 1626777600,
-      "owned_by": "Z.AI"
-    },
-    {
-      "id": "cloudflare-glm-5.2",
       "object": "model",
       "created": 1626777600,
       "owned_by": "Z.AI"
@@ -1573,52 +1567,10 @@
       "owned_by": "Moonshot AI"
     },
     {
-      "id": "gemini-2.5-flash",
-      "object": "model",
-      "created": 1626777600,
-      "owned_by": "Google"
-    },
-    {
-      "id": "gemini-2.5-flash-preview-09-2025",
-      "object": "model",
-      "created": 1626777600,
-      "owned_by": "Google"
-    },
-    {
       "id": "glm-4.5v",
       "object": "model",
       "created": 1626777600,
       "owned_by": "Z.AI"
-    },
-    {
-      "id": "gemini-2.5-flash-lite",
-      "object": "model",
-      "created": 1626777600,
-      "owned_by": "Google"
-    },
-    {
-      "id": "gemini-2.5-flash-lite-nothink",
-      "object": "model",
-      "created": 1626777600,
-      "owned_by": "Google"
-    },
-    {
-      "id": "gemini-2.5-flash-lite-preview-09-2025",
-      "object": "model",
-      "created": 1626777600,
-      "owned_by": "Google"
-    },
-    {
-      "id": "gemini-2.5-flash-lite-preview-09-2025-nothink",
-      "object": "model",
-      "created": 1626777600,
-      "owned_by": "Google"
-    },
-    {
-      "id": "gemini-2.5-flash-nothink",
-      "object": "model",
-      "created": 1626777600,
-      "owned_by": "Google"
     },
     {
       "id": "gemini-2.5-flash-search",
@@ -1813,30 +1765,6 @@
       "owned_by": "InclusionAI"
     },
     {
-      "id": "ernie-4.5-turbo-latest",
-      "object": "model",
-      "created": 1626777600,
-      "owned_by": "Baidu"
-    },
-    {
-      "id": "glm-4.5-x",
-      "object": "model",
-      "created": 1626777600,
-      "owned_by": "ChatGLM"
-    },
-    {
-      "id": "inclusionAI/Ling-flash-2.0",
-      "object": "model",
-      "created": 1626777600,
-      "owned_by": "InclusionAI"
-    },
-    {
-      "id": "inclusionAI/Ling-mini-2.0",
-      "object": "model",
-      "created": 1626777600,
-      "owned_by": "InclusionAI"
-    },
-    {
       "id": "inclusionAI/Ring-flash-2.0",
       "object": "model",
       "created": 1626777600,
@@ -1847,12 +1775,6 @@
       "object": "model",
       "created": 1626777600,
       "owned_by": "Jina AI"
-    },
-    {
-      "id": "codex-mini-latest",
-      "object": "model",
-      "created": 1626777600,
-      "owned_by": "OpenAI"
     },
     {
       "id": "llama-4-maverick",
@@ -1877,6 +1799,36 @@
       "object": "model",
       "created": 1626777600,
       "owned_by": "Qwen"
+    },
+    {
+      "id": "ernie-4.5-turbo-latest",
+      "object": "model",
+      "created": 1626777600,
+      "owned_by": "Baidu"
+    },
+    {
+      "id": "glm-4.5-x",
+      "object": "model",
+      "created": 1626777600,
+      "owned_by": "ChatGLM"
+    },
+    {
+      "id": "inclusionAI/Ling-flash-2.0",
+      "object": "model",
+      "created": 1626777600,
+      "owned_by": "InclusionAI"
+    },
+    {
+      "id": "inclusionAI/Ling-mini-2.0",
+      "object": "model",
+      "created": 1626777600,
+      "owned_by": "InclusionAI"
+    },
+    {
+      "id": "codex-mini-latest",
+      "object": "model",
+      "created": 1626777600,
+      "owned_by": "OpenAI"
     },
     {
       "id": "gpt-4o-search-preview",
@@ -2225,12 +2177,6 @@
       "object": "model",
       "created": 1626777600,
       "owned_by": "Mistral"
-    },
-    {
-      "id": "kat-dev",
-      "object": "model",
-      "created": 1626777600,
-      "owned_by": "Qwen"
     },
     {
       "id": "llama-3.3-70b",
@@ -2753,12 +2699,6 @@
       "object": "model",
       "created": 1626777600,
       "owned_by": "OpenAI"
-    },
-    {
-      "id": "DeepSeek-v3",
-      "object": "model",
-      "created": 1626777600,
-      "owned_by": "DeepSeek"
     },
     {
       "id": "Doubao-1.5-lite-32k",
@@ -3320,12 +3260,6 @@
     },
     {
       "id": "deepseek-ai/deepseek-vl2",
-      "object": "model",
-      "created": 1626777600,
-      "owned_by": "DeepSeek"
-    },
-    {
-      "id": "deepseek-v3",
       "object": "model",
       "created": 1626777600,
       "owned_by": "DeepSeek"
