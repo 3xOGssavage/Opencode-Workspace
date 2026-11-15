@@ -134,12 +134,6 @@
       "owned_by": "meta"
     },
     {
-      "id": "meta/llama-3.2-11b-vision-instruct",
-      "object": "model",
-      "created": 735790403,
-      "owned_by": "meta"
-    },
-    {
       "id": "meta/llama-3.2-90b-vision-instruct",
       "object": "model",
       "created": 735790403,
@@ -207,6 +201,12 @@
     },
     {
       "id": "mistralai/mistral-large-2-instruct",
+      "object": "model",
+      "created": 735790403,
+      "owned_by": "mistralai"
+    },
+    {
+      "id": "mistralai/mistral-large-4-1t-a52b",
       "object": "model",
       "created": 735790403,
       "owned_by": "mistralai"
@@ -492,12 +492,6 @@
       "object": "model",
       "created": 735790403,
       "owned_by": "writer"
-    },
-    {
-      "id": "z-ai/glm-5.3",
-      "object": "model",
-      "created": 735790403,
-      "owned_by": "z-ai"
     },
     {
       "id": "z-ai/glm-5.3-flash",
