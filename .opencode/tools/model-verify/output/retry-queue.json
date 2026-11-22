@@ -3,16 +3,16 @@
     "id": "DeepSeek-V4.1-Flash",
     "provider": "hcnsec",
     "probe": {
-      "status": 400,
-      "ok": false,
-      "error": "{\"error\":{\"message\":\"Requested token count exceeds the model's maximum context length of 1048576 tokens. You requested a total of 2000005 tokens: 5 tokens from the input messages and 2000000 tokens for the completion. Please reduce the number of tokens in the input messages or the completion to fit within the limit.\",\"type\":\"BadRequestError\",\"param\":\"\",\"code\":\"client_error\"}}"
+      "error": "The operation was aborted due to timeout"
     }
   },
   {
     "id": "glm-5.3",
     "provider": "hcnsec",
     "probe": {
-      "error": "The operation was aborted due to timeout"
+      "status": 404,
+      "ok": false,
+      "error": "{\"error\":{\"message\":\"openai_error\",\"type\":\"bad_response_status_code\",\"param\":\"\",\"code\":\"bad_response_status_code\"}}"
     }
   },
   {
@@ -20,6 +20,51 @@
     "provider": "hcnsec",
     "probe": {
       "error": "The operation was aborted due to timeout"
+    }
+  },
+  {
+    "id": "hy4",
+    "provider": "hcnsec",
+    "probe": {
+      "status": 200,
+      "ok": true,
+      "usage": {
+        "prompt_tokens": 54,
+        "completion_tokens": 204,
+        "total_tokens": 258,
+        "usage_semantic": "openai",
+        "usage_source": "anthropic",
+        "billing_usage": {
+          "source": "claude_messages",
+          "semantic": "anthropic",
+          "claude_usage": {
+            "input_tokens": 54,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "output_tokens": 204,
+            "claude_cache_creation_5_m_tokens": 0,
+            "claude_cache_creation_1_h_tokens": 0
+          }
+        },
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "text_tokens": 0,
+          "audio_tokens": 0,
+          "image_tokens": 0
+        },
+        "completion_tokens_details": {
+          "text_tokens": 0,
+          "audio_tokens": 0,
+          "image_tokens": 0,
+          "reasoning_tokens": 0
+        },
+        "input_tokens": 54,
+        "output_tokens": 0,
+        "input_tokens_details": null,
+        "claude_cache_creation_5_m_tokens": 0,
+        "claude_cache_creation_1_h_tokens": 0
+      },
+      "model_returned": "hy4"
     }
   },
   {
@@ -35,32 +80,56 @@
     "id": "kimi-k3.1-pro",
     "provider": "hcnsec",
     "probe": {
-      "error": "The operation was aborted due to timeout"
+      "status": 200,
+      "ok": true,
+      "usage": {
+        "prompt_tokens": 86,
+        "completion_tokens": 94,
+        "total_tokens": 180,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 73
+        }
+      },
+      "model_returned": "kimi-k3.1-pro"
+    }
+  },
+  {
+    "id": "longcat-2.5",
+    "provider": "hcnsec",
+    "probe": {
+      "status": 500,
+      "ok": false,
+      "error": "{\"error\":{\"message\":\"No available channel for model longcat-2.5 under group auto (retry) (request id: 202611151204397510730038268d9d6rvtR2lzT)\",\"type\":\"new_api_error\",\"param\":\"\",\"code\":\"get_channel_failed\"}}"
     }
   },
   {
     "id": "MiMo-V2.6-Flash",
     "provider": "hcnsec",
     "probe": {
-      "status": 400,
+      "status": 500,
       "ok": false,
-      "error": "{\"error\":{\"message\":\"Requested token count exceeds the model's maximum context length of 1048576 tokens. You requested a total of 2000008 tokens: 8 tokens from the input messages and 2000000 tokens for the completion. Please reduce the number of tokens in the input messages or the completion to fit within the limit.\",\"type\":\"BadRequestError\",\"param\":\"\",\"code\":\"client_error\"}}"
+      "error": "{\"error\":{\"message\":\"No available channel for model MiMo-V2.6-Flash under group auto (retry) (request id: 202611151204474446172648268d9d6cTW4tcfs)\",\"type\":\"new_api_error\",\"param\":\"\",\"code\":\"get_channel_failed\"}}"
     }
   },
   {
     "id": "MiniCPM-V-4.7-35B-A3B",
     "provider": "hcnsec",
     "probe": {
-      "status": 400,
+      "status": 500,
       "ok": false,
-      "error": "{\"error\":{\"message\":\"The requested max_tokens (2000000) exceeds the maximum output tokens allowed for model MiniCPM-V-4.7-35B-A3B (32768)\",\"type\":\"invalid_request_error\",\"param\":\"\",\"code\":null}}"
+      "error": "{\"error\":{\"message\":\"No available channel for model MiniCPM-V-4.7-35B-A3B under group auto (retry) (request id: 202611151204557857260588268d9d6alKjlSfS)\",\"type\":\"new_api_error\",\"param\":\"\",\"code\":\"get_channel_failed\"}}"
     }
   },
   {
     "id": "MiniMax-M3.1-Flash",
     "provider": "hcnsec",
     "probe": {
-      "error": "The operation was aborted due to timeout"
+      "status": 400,
+      "ok": false,
+      "error": "{\"error\":{\"message\":\"Validation: Max tokens must not exceed 1048576, got 2000000\",\"type\":\"bad_response_status_code\",\"param\":\"\",\"code\":\"bad_response_status_code\"}}"
     }
   },
   {
@@ -76,18 +145,18 @@
     "id": "Qwen3.8-27B",
     "provider": "hcnsec",
     "probe": {
-      "status": 400,
+      "status": 500,
       "ok": false,
-      "error": "{\"error\":{\"message\":\"Requested token count exceeds the model's maximum context length of 262144 tokens. You requested a total of 2000053 tokens: 53 tokens from the input messages and 2000000 tokens for the completion. Please reduce the number of tokens in the input messages or the completion to fit within the limit.\",\"type\":\"BadRequestError\",\"param\":\"\",\"code\":\"client_error\"}}"
+      "error": "{\"error\":{\"message\":\"No available channel for model Qwen3.8-27B under group auto (retry) (request id: 202611151205204075448848268d9d6WIRD0ciR)\",\"type\":\"new_api_error\",\"param\":\"\",\"code\":\"get_channel_failed\"}}"
     }
   },
   {
     "id": "Qwen3.8-Flash-Next",
     "provider": "hcnsec",
     "probe": {
-      "status": 400,
+      "status": 500,
       "ok": false,
-      "error": "{\"error\":{\"message\":\"Requested token count exceeds the model's maximum context length of 262144 tokens. You requested a total of 2000057 tokens: 57 tokens from the input messages and 2000000 tokens for the completion. Please reduce the number of tokens in the input messages or the completion to fit within the limit.\",\"type\":\"BadRequestError\",\"param\":\"\",\"code\":\"client_error\"}}"
+      "error": "{\"error\":{\"message\":\"No available channel for model Qwen3.8-Flash-Next under group auto (retry) (request id: 202611151205252751969528268d9d6PTA4GRCR)\",\"type\":\"new_api_error\",\"param\":\"\",\"code\":\"get_channel_failed\"}}"
     }
   },
   {
@@ -154,21 +223,12 @@
     }
   },
   {
-    "id": "crouton-alpha-free",
+    "id": "xiaomi-mimo-v2.6-pro-free",
     "provider": "aihubmix",
     "probe": {
       "status": 400,
       "ok": false,
-      "error": "{\"error\":{\"message\":\"This endpoint's maximum context length is 1048576 tokens. However, you requested about 2000001 tokens (1 of text input, 2000000 in the output). Please reduce the length of either one, or use the context-compression plugin to compress your prompt automatically. (tid: 2026110812064572988281054676070)\",\"type\":\"\",\"param\":\"\",\"code\":400}}"
-    }
-  },
-  {
-    "id": "xiaomi-mimo-v2.6-pro-free",
-    "provider": "aihubmix",
-    "probe": {
-      "status": 429,
-      "ok": false,
-      "error": "{\"error\":{\"message\":\"Model xiaomi-mimo-v2.6-pro-free rate limited by provider – contact support to request higher concurrency or try again later. (tid: 2026110812064773101304188620249)\",\"type\":\"limitation\",\"param\":\"\",\"code\":\"429\"}}"
+      "error": "{\"error\":{\"message\":\"Param Incorrect (tid: 2026111512055874943357249660521)\",\"type\":\"\",\"param\":\"max_tokens is too large: 2000000. This model supports at most 131072 completion tokens, whereas you provided 2000000.\",\"code\":\"400\"}}"
     }
   },
   {
@@ -177,7 +237,7 @@
     "probe": {
       "status": 400,
       "ok": false,
-      "error": "{\"error\":{\"message\":\"max_tokens参数非法：限制数值范围[1,131072] (tid: 2026110812065057424051344520119)\",\"type\":\"\",\"param\":\"\",\"code\":\"1210\"}}"
+      "error": "{\"error\":{\"message\":\"For unknown errors, please submit a request at https://console.aihubmix.com/support?category=billing or email feedback@aihubmix.com (tid: 2026111512060289321976404222844)\",\"type\":\"\",\"param\":\"\",\"code\":\"1210\"}}"
     }
   },
   {
@@ -186,16 +246,16 @@
     "probe": {
       "status": 400,
       "ok": false,
-      "error": "{\"error\":{\"message\":\"max_tokens参数非法：限制数值范围[1,131072] (tid: 2026110812071046621166867771479)\",\"type\":\"\",\"param\":\"\",\"code\":\"1210\"}}"
+      "error": "{\"error\":{\"message\":\"For unknown errors, please submit a request at https://console.aihubmix.com/support?category=billing or email feedback@aihubmix.com (tid: 2026111512061226401685814086560)\",\"type\":\"\",\"param\":\"\",\"code\":\"1210\"}}"
     }
   },
   {
     "id": "xiaomi-mimo-v2.6-flash-free",
     "provider": "aihubmix",
     "probe": {
-      "status": 429,
+      "status": 400,
       "ok": false,
-      "error": "{\"error\":{\"message\":\"Model xiaomi-mimo-v2.6-flash-free rate limited by provider – contact support to request higher concurrency or try again later. (tid: 202611081207276870070403900868)\",\"type\":\"limitation\",\"param\":\"\",\"code\":\"429\"}}"
+      "error": "{\"error\":{\"message\":\"Param Incorrect (tid: 2026111512061536439349069921680)\",\"type\":\"\",\"param\":\"max_tokens is too large: 2000000. This model supports at most 131072 completion tokens, whereas you provided 2000000.\",\"code\":\"400\"}}"
     }
   },
   {
@@ -204,7 +264,7 @@
     "probe": {
       "status": 400,
       "ok": false,
-      "error": "{\"error\":{\"message\":\"max output tokens exceed the model's context limit (tid: 2026110812072919036614318554539)\",\"type\":\"invalid_request_error\",\"param\":\"\",\"code\":\"invalid_request_error\"}}"
+      "error": "{\"error\":{\"message\":\"max output tokens exceed the model's context limit (tid: 2026111512061844367422048725170)\",\"type\":\"invalid_request_error\",\"param\":\"\",\"code\":\"invalid_request_error\"}}"
     }
   },
   {
@@ -213,16 +273,7 @@
     "probe": {
       "status": 400,
       "ok": false,
-      "error": "{\"error\":{\"message\":\"max output tokens exceed the model's context limit (tid: 2026110812073223921014702365641)\",\"type\":\"invalid_request_error\",\"param\":\"\",\"code\":\"invalid_request_error\"}}"
-    }
-  },
-  {
-    "id": "xing4.0-29b-a4b-free",
-    "provider": "aihubmix",
-    "probe": {
-      "status": 400,
-      "ok": false,
-      "error": "{\"error\":{\"message\":\"This endpoint's maximum context length is 262144 tokens. However, you requested about 262145 tokens (1 of text input, 262144 in the output). Please reduce the length of either one, or use the context-compression plugin to compress your prompt automatically. (tid: 2026110812073514998102289149308)\",\"type\":\"\",\"param\":\"\",\"code\":400}}"
+      "error": "{\"error\":{\"message\":\"max output tokens exceed the model's context limit (tid: 2026111512062132827773027973046)\",\"type\":\"invalid_request_error\",\"param\":\"\",\"code\":\"invalid_request_error\"}}"
     }
   }
 ]

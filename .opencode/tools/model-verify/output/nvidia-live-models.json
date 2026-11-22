@@ -68,12 +68,6 @@
       "owned_by": "google"
     },
     {
-      "id": "google/diffusiongemma-26b-a4b-it",
-      "object": "model",
-      "created": 735790403,
-      "owned_by": "google"
-    },
-    {
       "id": "google/gemma-2b",
       "object": "model",
       "created": 735790403,
