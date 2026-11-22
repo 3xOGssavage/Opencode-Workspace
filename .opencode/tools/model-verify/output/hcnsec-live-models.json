@@ -67,6 +67,16 @@
       ]
     },
     {
+      "id": "hy4",
+      "object": "model",
+      "created": 1626777600,
+      "owned_by": "claude",
+      "supported_endpoint_types": [
+        "anthropic",
+        "openai"
+      ]
+    },
+    {
       "id": "kimi-k3",
       "object": "model",
       "created": 1626777600,
@@ -82,7 +92,18 @@
       "created": 1626777600,
       "owned_by": "openai",
       "supported_endpoint_types": [
-        "openai"
+        "openai",
+        "anthropic"
+      ]
+    },
+    {
+      "id": "longcat-2.5",
+      "object": "model",
+      "created": 1626777600,
+      "owned_by": "openai",
+      "supported_endpoint_types": [
+        "openai",
+        "anthropic"
       ]
     },
     {
@@ -109,8 +130,7 @@
       "created": 1626777600,
       "owned_by": "openai",
       "supported_endpoint_types": [
-        "openai",
-        "anthropic"
+        "openai"
       ]
     },
     {
@@ -164,6 +184,16 @@
       "created": 1626777600,
       "owned_by": "openai",
       "supported_endpoint_types": [
+        "openai"
+      ]
+    },
+    {
+      "id": "spark-x2.5",
+      "object": "model",
+      "created": 1626777600,
+      "owned_by": "claude",
+      "supported_endpoint_types": [
+        "anthropic",
         "openai"
       ]
     },

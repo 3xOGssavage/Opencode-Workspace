@@ -4,7 +4,7 @@
     "probe": {
       "status": 400,
       "ok": false,
-      "error": "{\"error\":{\"message\":\"invalid params, model[MiniMax-M3] does not support max tokens > 524288 (2013) (tid: 202611081203051219669717597284)\",\"type\":\"bad_request_error\",\"param\":\"\",\"code\":null}}"
+      "error": "{\"error\":{\"message\":\"invalid params, model[MiniMax-M3] does not support max tokens > 524288 (2013) (tid: 2026111512022792524952744237908)\",\"type\":\"bad_request_error\",\"param\":\"\",\"code\":null}}"
     }
   },
   {
@@ -12,7 +12,7 @@
     "probe": {
       "status": 400,
       "ok": false,
-      "error": "{\"error\":{\"message\":\"This endpoint's maximum context length is 512000 tokens. However, you requested about 512001 tokens (1 of text input, 512000 in the output). Please reduce the length of either one, or use the context-compression plugin to compress your prompt automatically. (tid: 2026110812030742150605554011886)\",\"type\":\"\",\"param\":\"\",\"code\":400}}"
+      "error": "{\"error\":{\"message\":\"Provider returned error | upstream: provider=AtlasCloud, raw={\\\"code\\\":400,\\\"msg\\\":\\\"bad request\\\",\\\"request_id\\\":\\\"bf433a04-2360-4262-a4c5-439f8047c5f7\\\"} (tid: 2026111512023030974377543459802)\",\"type\":\"\",\"param\":\"\",\"code\":400}}"
     }
   },
   {
@@ -20,7 +20,7 @@
     "probe": {
       "status": 404,
       "ok": false,
-      "error": "{\"error\":{\"code\":\"model_retired\",\"message\":\"The model gemini-3.5-flash-lite-free has been retired and is no longer available. (tid: 2026110812031076784817287676817)\",\"type\":\"Aihubmix_api_error\"}}"
+      "error": "{\"error\":{\"code\":\"model_retired\",\"message\":\"The model gemini-3.5-flash-lite-free has been retired and is no longer available. (tid: 2026111512023438434678016786151)\",\"type\":\"Aihubmix_api_error\"}}"
     }
   },
   {
@@ -28,7 +28,7 @@
     "probe": {
       "status": 404,
       "ok": false,
-      "error": "{\"error\":{\"code\":\"model_retired\",\"message\":\"The model gemini-3.6-flash-free has been retired and is no longer available. (tid: 2026110812031385354293158167244)\",\"type\":\"Aihubmix_api_error\"}}"
+      "error": "{\"error\":{\"code\":\"model_retired\",\"message\":\"The model gemini-3.6-flash-free has been retired and is no longer available. (tid: 2026111512023669261952939032226)\",\"type\":\"Aihubmix_api_error\"}}"
     }
   },
   {
@@ -36,7 +36,7 @@
     "probe": {
       "status": 404,
       "ok": false,
-      "error": "{\"error\":{\"code\":\"model_retired\",\"message\":\"The model gemini-3.7-flash-free has been retired and is no longer available. (tid: 2026110812031695905898657080322)\",\"type\":\"Aihubmix_api_error\"}}"
+      "error": "{\"error\":{\"code\":\"model_retired\",\"message\":\"The model gemini-3.7-flash-free has been retired and is no longer available. (tid: 202611151202391760763952255928)\",\"type\":\"Aihubmix_api_error\"}}"
     }
   },
   {
@@ -44,7 +44,7 @@
     "probe": {
       "status": 404,
       "ok": false,
-      "error": "{\"error\":{\"code\":\"model_retired\",\"message\":\"The model gemini-3-flash-preview-free has been retired and is no longer available. (tid: 202611081203206920496917961620)\",\"type\":\"Aihubmix_api_error\"}}"
+      "error": "{\"error\":{\"code\":\"model_retired\",\"message\":\"The model gemini-3-flash-preview-free has been retired and is no longer available. (tid: 2026111512024132999293680331197)\",\"type\":\"Aihubmix_api_error\"}}"
     }
   },
   {
@@ -75,16 +75,15 @@
     "probe": {
       "status": 429,
       "ok": false,
-      "error": "{\"error\":{\"message\":\"For unknown errors, please submit a request at https://console.aihubmix.com/support?category=billing or email feedback@aihubmix.com (tid: 2026110812032587709405760516512)\",\"type\":\"\",\"param\":\"\",\"code\":429}}"
+      "error": "{\"error\":{\"message\":\"For unknown errors, please submit a request at https://console.aihubmix.com/support?category=billing or email feedback@aihubmix.com (tid: 2026111512024653377081379715044)\",\"type\":\"\",\"param\":\"\",\"code\":429}}"
     }
   },
   {
     "id": "glm-4.7-flash-free",
     "probe": {
-      "status": 400,
+      "status": 429,
       "ok": false,
-      "error": "{\"error\":{\"message\":\"The max_tokens parameter is illegal.：限制数值范围[1,131072] (tid: 2026110812032839412226403336325)\",\"type\":\"\",\"param\":\"\",\"code\":\"1210\"}}",
-      "inferred_limit": "131072"
+      "error": "{\"error\":{\"message\":\"Sorry, you have reached the limit of the free model quota. Please switch to a paid model to enjoy unlimited concurrency. https://console.aihubmix.com/topup (tid: 202611151202498077147612341357)\",\"type\":\"Aihubmix_api_error\"}}"
     }
   },
   {
@@ -92,7 +91,7 @@
     "probe": {
       "status": 404,
       "ok": false,
-      "error": "{\"error\":{\"code\":\"model_retired\",\"message\":\"The model gpt-4.1-free has been retired and is no longer available. (tid: 2026110812034773203294071948575)\",\"type\":\"Aihubmix_api_error\"}}"
+      "error": "{\"error\":{\"code\":\"model_retired\",\"message\":\"The model gpt-4.1-free has been retired and is no longer available. (tid: 2026111512025139912549713997244)\",\"type\":\"Aihubmix_api_error\"}}"
     }
   },
   {
@@ -100,7 +99,7 @@
     "probe": {
       "status": 404,
       "ok": false,
-      "error": "{\"error\":{\"code\":\"model_retired\",\"message\":\"The model gpt-4.1-mini-free has been retired and is no longer available. (tid: 202611081203503647565901225234)\",\"type\":\"Aihubmix_api_error\"}}"
+      "error": "{\"error\":{\"code\":\"model_retired\",\"message\":\"The model gpt-4.1-mini-free has been retired and is no longer available. (tid: 2026111512025370701150602687644)\",\"type\":\"Aihubmix_api_error\"}}"
     }
   },
   {
@@ -108,7 +107,7 @@
     "probe": {
       "status": 404,
       "ok": false,
-      "error": "{\"error\":{\"code\":\"model_retired\",\"message\":\"The model gpt-4.1-nano-free has been retired and is no longer available. (tid: 2026110812035234107026670194228)\",\"type\":\"Aihubmix_api_error\"}}"
+      "error": "{\"error\":{\"code\":\"model_retired\",\"message\":\"The model gpt-4.1-nano-free has been retired and is no longer available. (tid: 202611151202561104906327277861)\",\"type\":\"Aihubmix_api_error\"}}"
     }
   }
 ]

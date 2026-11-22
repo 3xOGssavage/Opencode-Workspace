@@ -11,7 +11,9 @@
     "cache": null,
     "live": true,
     "probe": {
-      "error": "The operation was aborted due to timeout"
+      "status": 400,
+      "ok": false,
+      "error": "{\"error\":{\"message\":\"Validation: Max tokens must not exceed 1048576, got 2000000\",\"type\":\"bad_response_status_code\",\"param\":\"\",\"code\":\"bad_response_status_code\"}}"
     }
   },
   {
@@ -28,7 +30,7 @@
     "probe": {
       "status": 503,
       "ok": false,
-      "error": "{\"error\":{\"code\":\"model_not_found\",\"message\":\"No available channel for model Kimi-K2.6 under group auto (distributor) (request id: 202611081200282880061098268d9d6U7krCBMO)\",\"type\":\"new_api_error\"}}"
+      "error": "{\"error\":{\"code\":\"model_not_found\",\"message\":\"No available channel for model Kimi-K2.6 under group auto (distributor) (request id: 202611151201060835683248268d9d6gWQ7mRGb)\",\"type\":\"new_api_error\"}}"
     }
   },
   {
@@ -45,7 +47,7 @@
     "probe": {
       "status": 503,
       "ok": false,
-      "error": "{\"error\":{\"code\":\"model_not_found\",\"message\":\"No available channel for model MiniMax-M3 under group auto (distributor) (request id: 202611081200312686924708268d9d6OIH6ksBZ)\",\"type\":\"new_api_error\"}}"
+      "error": "{\"error\":{\"code\":\"model_not_found\",\"message\":\"No available channel for model MiniMax-M3 under group auto (distributor) (request id: 202611151201094485038048268d9d6LrSpN7Wn)\",\"type\":\"new_api_error\"}}"
     }
   },
   {
@@ -60,10 +62,9 @@
     "cache": null,
     "live": true,
     "probe": {
-      "status": 400,
+      "status": 500,
       "ok": false,
-      "error": "{\"error\":{\"message\":\"Requested token count exceeds the model's maximum context length of 1048576 tokens. You requested a total of 2000005 tokens: 5 tokens from the input messages and 2000000 tokens for the completion. Please reduce the number of tokens in the input messages or the completion to fit within the limit.\",\"type\":\"BadRequestError\",\"param\":\"\",\"code\":\"client_error\"}}",
-      "inferred_limit": "1048576"
+      "error": "{\"error\":{\"message\":\"No available channel for model DeepSeek-V4-Flash under group auto (retry) (request id: 202611151201107711186638268d9d6C46p5Ooq)\",\"type\":\"new_api_error\",\"param\":\"\",\"code\":\"get_channel_failed\"}}"
     }
   },
   {
@@ -78,10 +79,9 @@
     "cache": null,
     "live": true,
     "probe": {
-      "status": 400,
+      "status": 500,
       "ok": false,
-      "error": "{\"error\":{\"message\":\"Requested token count exceeds the model's maximum context length of 1048576 tokens. You requested a total of 2000005 tokens: 5 tokens from the input messages and 2000000 tokens for the completion. Please reduce the number of tokens in the input messages or the completion to fit within the limit.\",\"type\":\"BadRequestError\",\"param\":\"\",\"code\":\"client_error\"}}",
-      "inferred_limit": "1048576"
+      "error": "{\"error\":{\"message\":\"No available channel for model DeepSeek-V4-Pro under group auto (retry) (request id: 202611151201140034918938268d9d6g10Y8RHv)\",\"type\":\"new_api_error\",\"param\":\"\",\"code\":\"get_channel_failed\"}}"
     }
   },
   {
@@ -98,7 +98,7 @@
     "probe": {
       "status": 503,
       "ok": false,
-      "error": "{\"error\":{\"code\":\"model_not_found\",\"message\":\"No available channel for model kat-coder-pro-v2.5 under group auto (distributor) (request id: 202611081200418972678718268d9d6BvOGiUjq)\",\"type\":\"new_api_error\"}}"
+      "error": "{\"error\":{\"code\":\"model_not_found\",\"message\":\"No available channel for model kat-coder-pro-v2.5 under group auto (distributor) (request id: 202611151201168602043988268d9d6rdH3x2Yn)\",\"type\":\"new_api_error\"}}"
     }
   },
   {
@@ -115,7 +115,7 @@
     "probe": {
       "status": 503,
       "ok": false,
-      "error": "{\"error\":{\"code\":\"model_not_found\",\"message\":\"No available channel for model sensenova-6.7-flash-lite under group auto (distributor) (request id: 202611081200454991899998268d9d6siKJeg7e)\",\"type\":\"new_api_error\"}}"
+      "error": "{\"error\":{\"code\":\"model_not_found\",\"message\":\"No available channel for model sensenova-6.7-flash-lite under group auto (distributor) (request id: 202611151201182060776328268d9d6WqFUKTzm)\",\"type\":\"new_api_error\"}}"
     }
   },
   {
@@ -132,7 +132,7 @@
     "probe": {
       "status": 503,
       "ok": false,
-      "error": "{\"error\":{\"code\":\"model_not_found\",\"message\":\"No available channel for model step-3.7-flash under group auto (distributor) (request id: 202611081200480791340468268d9d62D2z75qh)\",\"type\":\"new_api_error\"}}"
+      "error": "{\"error\":{\"code\":\"model_not_found\",\"message\":\"No available channel for model step-3.7-flash under group auto (distributor) (request id: 202611151201209318070288268d9d6KFQ3ym3V)\",\"type\":\"new_api_error\"}}"
     }
   },
   {
@@ -149,7 +149,7 @@
     "probe": {
       "status": 503,
       "ok": false,
-      "error": "{\"error\":{\"code\":\"model_not_found\",\"message\":\"No available channel for model step-router-v1 under group auto (distributor) (request id: 202611081200504059105978268d9d6CeTPdvEd)\",\"type\":\"new_api_error\"}}"
+      "error": "{\"error\":{\"code\":\"model_not_found\",\"message\":\"No available channel for model step-router-v1 under group auto (distributor) (request id: 202611151201236769587678268d9d63ALoUzde)\",\"type\":\"new_api_error\"}}"
     }
   },
   {
@@ -205,7 +205,7 @@
     "probe": {
       "status": 503,
       "ok": false,
-      "error": "{\"error\":{\"code\":\"model_not_found\",\"message\":\"No available channel for model glm-4.5-air under group auto (distributor) (request id: 202611081200572013244828268d9d6j503mqan)\",\"type\":\"new_api_error\"}}"
+      "error": "{\"error\":{\"code\":\"model_not_found\",\"message\":\"No available channel for model glm-4.5-air under group auto (distributor) (request id: 202611151201264364670538268d9d6qiGslbV8)\",\"type\":\"new_api_error\"}}"
     }
   },
   {
@@ -218,11 +218,11 @@
       }
     },
     "cache": null,
-    "live": false,
+    "live": true,
     "probe": {
-      "status": 503,
+      "status": 500,
       "ok": false,
-      "error": "{\"error\":{\"code\":\"model_not_found\",\"message\":\"No available channel for model spark-x2.5 under group auto (distributor) (request id: 202611081200595901996378268d9d6gh055JxO)\",\"type\":\"new_api_error\"}}"
+      "error": "{\"error\":{\"message\":\"No available channel for model spark-x2.5 under group auto (retry) (request id: 202611151201288877727728268d9d61moVVSu7)\",\"type\":\"new_api_error\",\"param\":\"\",\"code\":\"get_channel_failed\"}}"
     }
   }
 ]
