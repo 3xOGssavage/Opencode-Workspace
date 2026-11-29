@@ -70,10 +70,10 @@
       "id": "hy4",
       "object": "model",
       "created": 1626777600,
-      "owned_by": "claude",
+      "owned_by": "openai",
       "supported_endpoint_types": [
-        "anthropic",
-        "openai"
+        "openai",
+        "anthropic"
       ]
     },
     {
@@ -130,7 +130,8 @@
       "created": 1626777600,
       "owned_by": "openai",
       "supported_endpoint_types": [
-        "openai"
+        "openai",
+        "anthropic"
       ]
     },
     {
@@ -140,6 +141,16 @@
       "owned_by": "openai",
       "supported_endpoint_types": [
         "openai"
+      ]
+    },
+    {
+      "id": "Qwen3.6-35B-A3B",
+      "object": "model",
+      "created": 1626777600,
+      "owned_by": "openai",
+      "supported_endpoint_types": [
+        "openai",
+        "anthropic"
       ]
     },
     {

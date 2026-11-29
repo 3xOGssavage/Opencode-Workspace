@@ -2,15 +2,75 @@
   "object": "list",
   "data": [
     {
-      "id": "glm-5.3",
+      "id": "hy4",
       "object": "model",
-      "created": 1787929200,
+      "created": 1795129200,
       "owned_by": "ollama"
     },
     {
-      "id": "gemma4:31b",
+      "id": "nemotron-3-ultra",
       "object": "model",
-      "created": 1775149200,
+      "created": 1780531200,
+      "owned_by": "ollama"
+    },
+    {
+      "id": "nemotron-3-super",
+      "object": "model",
+      "created": 1773187200,
+      "owned_by": "ollama"
+    },
+    {
+      "id": "clef:27b",
+      "object": "model",
+      "created": 1791129600,
+      "owned_by": "ollama"
+    },
+    {
+      "id": "inkling-2-small",
+      "object": "model",
+      "created": 1794502800,
+      "owned_by": "ollama"
+    },
+    {
+      "id": "minimax-m3",
+      "object": "model",
+      "created": 1780272000,
+      "owned_by": "ollama"
+    },
+    {
+      "id": "mimo-v2.6-pro",
+      "object": "model",
+      "created": 1790092800,
+      "owned_by": "ollama"
+    },
+    {
+      "id": "deepseek-v4.1-flash:1017",
+      "object": "model",
+      "created": 1792231200,
+      "owned_by": "ollama"
+    },
+    {
+      "id": "minimax-m3.1-flash",
+      "object": "model",
+      "created": 1792425600,
+      "owned_by": "ollama"
+    },
+    {
+      "id": "mimo-v2.6-flash",
+      "object": "model",
+      "created": 1790092800,
+      "owned_by": "ollama"
+    },
+    {
+      "id": "glm-5.2",
+      "object": "model",
+      "created": 1781622000,
+      "owned_by": "ollama"
+    },
+    {
+      "id": "kimi-k3.1-pro",
+      "object": "model",
+      "created": 1793808000,
       "owned_by": "ollama"
     },
     {
@@ -32,69 +92,9 @@
       "owned_by": "ollama"
     },
     {
-      "id": "minimax-m3",
+      "id": "glm-5.3",
       "object": "model",
-      "created": 1780272000,
-      "owned_by": "ollama"
-    },
-    {
-      "id": "nemotron-3-ultra",
-      "object": "model",
-      "created": 1780531200,
-      "owned_by": "ollama"
-    },
-    {
-      "id": "deepseek-v4.1-flash:1017",
-      "object": "model",
-      "created": 1792231200,
-      "owned_by": "ollama"
-    },
-    {
-      "id": "clef:27b",
-      "object": "model",
-      "created": 1791129600,
-      "owned_by": "ollama"
-    },
-    {
-      "id": "glm-5.2",
-      "object": "model",
-      "created": 1781622000,
-      "owned_by": "ollama"
-    },
-    {
-      "id": "mimo-v2.6-pro",
-      "object": "model",
-      "created": 1790092800,
-      "owned_by": "ollama"
-    },
-    {
-      "id": "kimi-k2.7-code",
-      "object": "model",
-      "created": 1781222400,
-      "owned_by": "ollama"
-    },
-    {
-      "id": "minimax-m3.1-flash",
-      "object": "model",
-      "created": 1792425600,
-      "owned_by": "ollama"
-    },
-    {
-      "id": "mimo-v2.6-flash",
-      "object": "model",
-      "created": 1790092800,
-      "owned_by": "ollama"
-    },
-    {
-      "id": "glm-5.3-flash",
-      "object": "model",
-      "created": 1787752800,
-      "owned_by": "ollama"
-    },
-    {
-      "id": "beam",
-      "object": "model",
-      "created": 1792155600,
+      "created": 1787929200,
       "owned_by": "ollama"
     },
     {
@@ -110,39 +110,45 @@
       "owned_by": "ollama"
     },
     {
+      "id": "kimi-k2.7-code",
+      "object": "model",
+      "created": 1781222400,
+      "owned_by": "ollama"
+    },
+    {
       "id": "mistral-large-4",
       "object": "model",
       "created": 1791291600,
       "owned_by": "ollama"
     },
     {
-      "id": "nemotron-3-super",
+      "id": "gemma4:31b",
       "object": "model",
-      "created": 1773187200,
+      "created": 1775149200,
       "owned_by": "ollama"
     },
     {
-      "id": "kimi-k3.1-pro",
+      "id": "glm-5.3-flash",
       "object": "model",
-      "created": 1793808000,
-      "owned_by": "ollama"
-    },
-    {
-      "id": "muse-spark-open",
-      "object": "model",
-      "created": 1792054800,
-      "owned_by": "ollama"
-    },
-    {
-      "id": "inkling-2-small",
-      "object": "model",
-      "created": 1794502800,
+      "created": 1787752800,
       "owned_by": "ollama"
     },
     {
       "id": "kimi-k3",
       "object": "model",
       "created": 1785164400,
+      "owned_by": "ollama"
+    },
+    {
+      "id": "beam",
+      "object": "model",
+      "created": 1792155600,
+      "owned_by": "ollama"
+    },
+    {
+      "id": "muse-spark-open",
+      "object": "model",
+      "created": 1792054800,
       "owned_by": "ollama"
     }
   ],
@@ -548,6 +554,39 @@
       "experimental_supported_tools": [],
       "input_modalities": [
         "text"
+      ]
+    },
+    {
+      "slug": "hy4",
+      "display_name": "hy4",
+      "default_reasoning_level": "medium",
+      "supported_reasoning_levels": [
+        {
+          "effort": "none",
+          "description": "Disable thinking"
+        },
+        {
+          "effort": "medium",
+          "description": "Enable thinking"
+        }
+      ],
+      "shell_type": "unified_exec",
+      "visibility": "list",
+      "supported_in_api": true,
+      "priority": 0,
+      "base_instructions": "You are a coding assistant. Help the user complete software tasks using the available tools. Follow the user's instructions and the repository's guidance.",
+      "supports_reasoning_summary_parameter": false,
+      "support_verbosity": false,
+      "truncation_policy": {
+        "mode": "tokens",
+        "limit": 10000
+      },
+      "context_window": 1048576,
+      "max_context_window": 1048576,
+      "experimental_supported_tools": [],
+      "input_modalities": [
+        "text",
+        "image"
       ]
     },
     {
