@@ -8,7 +8,7 @@ Enterprise opencode workspace backup — 17 agents, 17 MCPs, ~150 skills (recoun
 
 New team member? See **`ONBOARDING.md`** for the 9-step happy path (clone → `check-prerequisites.ps1` → `setup-env-vars.ps1` → `install-user-skills.ps1` → `clone-vendored-skill-packs.ps1` → `set-secrets.ps1` → `auth-mcp-servers.ps1` → restore `auth.json` → `verify-setup.ps1`). Total time on a fresh machine: ~30 min.
 
-For disaster recovery / backup scenarios, keep reading below.
+For automatic backups and recovery, use the [local-only backup runbook](docs/operational-history/NEOCODER-LOCAL-BACKUPS.md).
 
 ---
 
@@ -284,15 +284,7 @@ When you need to recreate secrets, this table shows each credential's source, sh
 
 ### Restore drill cadence
 
-Untested backups are assumptions, not controls. Following the CISA / NIST SP 800-34 cadence scaled for a personal Tier-2 setup:
-
-| Frequency          | What to run                                                                                                                                                                                                                            | What success looks like                                                                                                                                                                                                                                                                                                                     |
-| ------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Initial (one-time) | After merging PR #10, run `powershell -ExecutionPolicy Bypass -File scripts\backup-bundle.ps1` manually once (use `pwsh` if PS 7+ is installed).                                                                                       | Event Viewer → **"Windows PowerShell" log** → filter EventId=102 (bundle success). `opencode-<today>.bundle` exists in `D:\Backups\`. (The `'Windows PowerShell'` source is wired to the dedicated log of the same name, not the Application log on stock Win10/11.)                                                                        |
-| Weekly (automatic) | scheduled task runs `backup-task-runner.ps1`, which chains `backup-workspace.ps1` (push, EventId=100/101) then `backup-bundle.ps1` (bundle to D:\Backups\, EventId=102/103) and exits with the worse code (EventId=104 on any failure) | **"Windows PowerShell" log** shows EventId=100 (push OK) and EventId=102 (bundle OK). New `opencode-YYYY-MMDD.bundle` exists in D:\Backups\. On failure: EventId=101 (push), 103 (bundle), or 104 (wrapper). (On stock Win10/11 the `'Windows PowerShell'` event source writes to the dedicated `Windows PowerShell` log, not Application.) |
-| Monthly            | `git bundle verify D:\Backups\opencode-<latest>.bundle`                                                                                                                                                                                | Prints "OK" (or "The bundle contains 73 refs"). Confirms integrity without unpacking.                                                                                                                                                                                                                                                       |
-| Quarterly          | Spot-restore 3 one-liners (no script): `git clone D:\Backups\opencode-<latest>.bundle $env:TEMP\oc-restore` then `Test-Path $env:TEMP\oc-restore\AGENTS.md` then `Remove-Item $env:TEMP\oc-restore -Recurse -Force`                    | Second command prints `True`. Workspace restores from bundle cleanly.                                                                                                                                                                                                                                                                       |
-| Annually           | Full fresh-dir drill: clone the latest bundle to a new directory, start opencode there, confirm MCP servers + agents load. Then delete the drill clone.                                                                                | opencode boots, MCP servers connect, agents appear in `/agents`.                                                                                                                                                                                                                                                                            |
+Task Scheduler creates and checks a private snapshot each Sunday. Run a scratch restore periodically and after changing the backup setup. See [verification and recovery](docs/operational-history/NEOCODER-LOCAL-BACKUPS.md#verification-and-recovery).
 
 ---
 
@@ -369,22 +361,11 @@ Also note these minor items to verify after a restore:
 
 ### True air-gapped copy (monthly manual)
 
-`D:\Backups\` is **offline** (drive always connected) but NOT **air-gapped** — ransomware running as your user can write to D:. For true ransomware resilience per the 3-2-1-1-0 standard (which requires "1 immutable/offline/air-gapped copy"), once a month copy the latest bundle to a USB stick stored in a physical drawer. Unplugged USB = real air-gap.
-
-**Monthly ritual (~1 min):**
-
-```powershell
-$latest = Get-ChildItem D:\Backups\opencode-*.bundle | Sort-Object Name -Descending | Select-Object -First 1
-Copy-Item $latest.FullName <USB-DRIVE>:\opencode-backups\
-```
-
-Then eject the USB and store it in a physical drawer. Next month, replace the prior bundle with the new one on the USB (keep only the latest to avoid clutter).
-
-This closes the "both F: and GitHub die same day" disaster scenario from the v7 table above — the drawer USB survives even if every connected drive is encrypted by ransomware.
+The current backups live on `F:` with the workspace, so a disk failure or ransomware can affect both. For a separate offline copy, save the newest verified snapshot folder to an encrypted removable drive, then unplug it. The whole folder is needed: the Git bundle alone does not contain the live memory and settings.
 
 ### Encryption (optional but recommended)
 
-The bundle content is repo-only (verified by `audit-secrets.ps1` pre-commit + gitleaks CI), so the bundle itself does not need encryption. **However**, the USB stick that holds `auth.json` + `mcp-auth.json` (the manual secrets copy from the Restore Playbook) SHOULD be encrypted — it contains plaintext API keys and OAuth tokens.
+Treat the snapshot and its Git bundle as private. The bundle can include historical memory data, and the snapshot includes a current copy. Encrypt removable copies and keep credential backups separately.
 
 **Encryption options (any one is sufficient):**
 
@@ -402,27 +383,7 @@ Reference: r/sysadmin consensus (multiple threads 2018-2025) is "encrypt ALL bac
 
 ## Maintenance: Updating the backup
 
-To update this backup after future workspace changes:
-
-1. Never commit directly to `main`. Create a branch:
-   ```
-   git checkout -b chore/update-YYYY-MM-DD
-   ```
-2. Make your changes (new ADRs, updated `AGENTS.md`, new agent definitions, etc.).
-3. Commit + push:
-   ```
-   git add -A
-   git commit -m "chore: update workspace backup YYYY-MM-DD"
-   git push -u origin chore/update-YYYY-MM-DD
-   ```
-4. Open a PR via the GitHub UI or `gh pr create`.
-5. Merge after review.
-6. Sync local main:
-   ```
-   git checkout main
-   git pull origin main
-   git branch -d chore/update-YYYY-MM-DD
-   ```
+Use the [local backup runbook](docs/operational-history/NEOCODER-LOCAL-BACKUPS.md) for an on-demand snapshot or a scheduler repair. A backup does not require staging, committing, switching branches, or publishing.
 
 ## Troubleshooting
 
@@ -438,7 +399,7 @@ To update this backup after future workspace changes:
 
 ## Backup hardening v7 (skills snapshot + script decoupling + disaster scenarios)
 
-This section appends on top of the v6 init (the rest of this README). v7 adds:
+This section records the older v7/v8 setup. Follow the [local backup runbook](docs/operational-history/NEOCODER-LOCAL-BACKUPS.md) for current recovery procedures.
 
 - `scripts/skills-snapshot.json` — committed snapshot of `~/.agents/.skill-lock.json` (22 KB) so a new-machine restore knows exactly which 56 user skills to reinstall.
 - `scripts/backup-workspace.ps1` — runtime backup runner. Decoupled from hardcoded GitHub username (now parses `git remote get-url origin`). Added `-DryRun`, `-SkipPush`, `.last-backup` marker (gitignored), and best-effort Windows Event Log entries on success (EventId 100) and failure (EventId 101) via the `"Windows PowerShell"` source. On a fresh machine the source may need a one-time admin registration (see "Event source registration" note at the bottom of this section).
@@ -495,6 +456,11 @@ After cloning the repo and running `scripts\setup-env-vars.ps1`:
 
 ### Weekly backup procedure (Task Scheduler)
 
+`opencode-local-backup` saves at 16:00 local time on Sundays. `opencode-backup-verify` checks the snapshot at 16:30. Leave `Opencode monthly backup` disabled. See the [local backup runbook](docs/operational-history/NEOCODER-LOCAL-BACKUPS.md) for setup and repair.
+
+<details>
+<summary>Historical publishing procedure (retired; do not run)</summary>
+
 - **Trigger:** Sundays 16:00 local (`WeeksInterval=1`)
 - **Action:** `pwsh -File F:\CD\Opencode\scripts\backup-task-runner.ps1` (single action; chains push then bundle, exits with the worse code)
 - **Settings:** "Run only when user is logged on" ✓, "Run task as soon as possible after a scheduled start is missed" ✓ (catches when the laptop is off — 10-min default delay before retry).
@@ -503,15 +469,6 @@ After cloning the repo and running `scripts\setup-env-vars.ps1`:
 - **Success marker:** `scripts\.last-backup` (gitignored).
 
 > **Note on the task name:** the registered task is called `"Opencode monthly backup"` — this is a legacy name from the original setup script. It actually runs **WEEKLY** (Sundays 16:00, `WeeksInterval=1`), not monthly. The trigger's `WeeksInterval=1` defines the cadence; the task name is cosmetic and kept for backward compatibility with `fix-task-scheduler.ps1`. Renaming would break that script ( ponytail: not worth the diff).
-
-Register manually (run once on a new machine):
-
-```powershell
-$Action = New-ScheduledTaskAction -Execute "pwsh.exe" -Argument "-File F:\CD\Opencode\scripts\backup-task-runner.ps1" -WorkingDirectory "F:\CD\Opencode"
-$Trigger = New-ScheduledTaskTrigger -Weekly -WeeksInterval 1 -DaysOfWeek Sunday -At 16:00
-$Settings = New-ScheduledTaskSettingsSet -StartWhenAvailable -ExecutionTimeLimit (New-TimeSpan -Minutes 30) -DontStopOnIdleEnd
-Register-ScheduledTask -Action $Action -Trigger $Trigger -Settings $Settings -TaskName "Opencode monthly backup" -RunLevel Limited
-```
 
 #### Event source registration (one-time, admin required)
 
@@ -527,6 +484,8 @@ After registration, the scripts will write EventId 100/101 (push), 102/103 (bund
 ```powershell
 Get-WinEvent -LogName 'Windows PowerShell' | Where-Object { $_.Id -in 100,101,102,103,104 } | Select-Object TimeCreated, Id, Message
 ```
+
+</details>
 
 ### Refreshing `skills-snapshot.json` (after installing new skills)
 
@@ -544,7 +503,7 @@ git push
 - **BFG sweep (retired - repo is public)** — truncated key prefixes (`sk-W8GXu...`, `nvapi-W1yyV...`, `AQ.Ab8R...`) are already in history and assessed safe (fragments only, scanner-allowlisted, gitleaks-clean). If a REAL key ever lands in history: rotate it first, then BFG-strip. Gitleaks CI is the live gate against new leaks.
 - **Annual `git gc --aggressive --prune=now`** — monitor via `git count-objects -vH`. Keeps the repo lean when many backup branches accumulate.
 
-### Acceptance criteria (this v7 release)
+### Historical acceptance criteria (v7)
 
 - ✓ `backup-workspace.ps1` syntactically valid PowerShell (parser lint passes)
 - ✓ `backup-workspace.ps1 -DryRun -SkipPush` prints all steps without writing
