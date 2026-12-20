@@ -4470,7 +4470,9 @@
     },
     {
       "package": "./.opencode/plugins/opencode-notify"
-    }
+    },
+    "oh-my-opencode-slim@3.0.9",
+    "opencode-auto-vision@1.1.0"
   ],
   "tool_output": {
     "max_lines": 200,
