@@ -1072,19 +1072,23 @@
   "agents": {
     "build": {
       "model": "opencode-go/muse-ember-1.1",
-      "variant": "max",
-      "mode": "primary"
+      "mode": "primary",
+      "variant": "max"
     },
     "plan": {
       "model": "opencode-go/muse-ember-1.1",
-      "variant": "max",
-      "mode": "primary"
+      "mode": "primary",
+      "variant": "max"
     },
     "architect": {
       "model": "opencode-go/muse-ember-1.1",
-      "variant": "max",
       "mode": "subagent",
       "permissions": [
+        {
+          "action": "vercel_*",
+          "resource": "*",
+          "effect": "deny"
+        },
         {
           "action": "edit",
           "resource": "*",
@@ -1092,34 +1096,199 @@
         },
         {
           "action": "shell",
-          "resource": "Remove-Item *",
+          "resource": "*",
           "effect": "deny"
         },
         {
           "action": "shell",
-          "resource": "Set-Content *",
+          "resource": "git status *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git diff *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git log *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git show *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git blame *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git rev-parse *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git branch",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git branch --show-current",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git branch --list *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git branch -a *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git branch -r *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git branch -v *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git remote",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git remote -v *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git remote show *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "ls *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "dir *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "pwd",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "cat *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "head *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "tail *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "rg *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "grep *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "Test-Path *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "Get-ChildItem *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "Get-Item *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "Get-Content *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "Select-Object *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "Select-String *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "Where-Object *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "Get-Command *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "Get-Date *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "node --version",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "npm --version",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "python --version",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git diff *--output*",
           "effect": "deny"
         },
         {
           "action": "shell",
-          "resource": "Clear-Content *",
-          "effect": "deny"
-        },
-        {
-          "action": "shell",
-          "resource": "Move-Item *",
-          "effect": "deny"
-        },
-        {
-          "action": "shell",
-          "resource": "Copy-Item *",
+          "resource": "*>*",
           "effect": "deny"
         }
-      ]
+      ],
+      "variant": "max"
     },
     "reviewer": {
       "model": "opencode-go/muse-ember-1.1",
-      "variant": "max",
       "mode": "subagent",
       "permissions": [
         {
@@ -1134,34 +1303,199 @@
         },
         {
           "action": "shell",
-          "resource": "Remove-Item *",
+          "resource": "*",
           "effect": "deny"
         },
         {
           "action": "shell",
-          "resource": "Set-Content *",
+          "resource": "git status *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git diff *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git log *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git show *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git blame *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git rev-parse *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git branch",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git branch --show-current",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git branch --list *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git branch -a *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git branch -r *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git branch -v *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git remote",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git remote -v *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git remote show *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "ls *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "dir *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "pwd",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "cat *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "head *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "tail *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "rg *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "grep *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "Test-Path *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "Get-ChildItem *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "Get-Item *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "Get-Content *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "Select-Object *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "Select-String *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "Where-Object *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "Get-Command *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "Get-Date *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "node --version",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "npm --version",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "python --version",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git diff *--output*",
           "effect": "deny"
         },
         {
           "action": "shell",
-          "resource": "Clear-Content *",
-          "effect": "deny"
-        },
-        {
-          "action": "shell",
-          "resource": "Move-Item *",
-          "effect": "deny"
-        },
-        {
-          "action": "shell",
-          "resource": "Copy-Item *",
+          "resource": "*>*",
           "effect": "deny"
         }
-      ]
+      ],
+      "variant": "max"
     },
     "tester": {
       "model": "opencode-go/muse-ember-1.1",
-      "variant": "max",
       "mode": "subagent",
       "permissions": [
         {
@@ -1176,34 +1510,299 @@
         },
         {
           "action": "shell",
-          "resource": "Remove-Item *",
+          "resource": "*",
           "effect": "deny"
         },
         {
           "action": "shell",
-          "resource": "Set-Content *",
+          "resource": "git status *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git diff *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git log *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git show *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git blame *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git rev-parse *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git branch",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git branch --show-current",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git branch --list *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git branch -a *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git branch -r *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git branch -v *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git remote",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git remote -v *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git remote show *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "ls *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "dir *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "pwd",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "cat *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "head *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "tail *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "rg *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "grep *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "Test-Path *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "Get-ChildItem *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "Get-Item *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "Get-Content *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "Select-Object *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "Select-String *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "Where-Object *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "Get-Command *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "Get-Date *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "node --version",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "npm --version",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "python --version",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "npm test *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "npm run *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "pytest *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "python -m pytest *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "python -m unittest *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "tsc --noEmit *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "eslint *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "prettier --check *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "ruff check *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "black --check *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "mypy *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "pyright *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "cargo test *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "cargo clippy *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "go test *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "go vet *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "dotnet test *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "mvn test *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "gradle test *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git diff *--output*",
           "effect": "deny"
         },
         {
           "action": "shell",
-          "resource": "Clear-Content *",
+          "resource": "*--fix*",
           "effect": "deny"
         },
         {
           "action": "shell",
-          "resource": "Move-Item *",
-          "effect": "deny"
-        },
-        {
-          "action": "shell",
-          "resource": "Copy-Item *",
+          "resource": "*>*",
           "effect": "deny"
         }
-      ]
+      ],
+      "variant": "max"
     },
     "explorer": {
       "model": "opencode-go/muse-ember-1.1",
-      "variant": "max",
       "mode": "subagent",
       "permissions": [
         {
@@ -1219,13 +1818,198 @@
         {
           "action": "shell",
           "resource": "*",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "git status *",
           "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git diff *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git log *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git show *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git blame *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git rev-parse *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git branch",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git branch --show-current",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git branch --list *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git branch -a *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git branch -r *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git branch -v *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git remote",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git remote -v *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git remote show *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "ls *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "dir *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "pwd",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "cat *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "head *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "tail *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "rg *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "grep *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "Test-Path *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "Get-ChildItem *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "Get-Item *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "Get-Content *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "Select-Object *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "Select-String *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "Where-Object *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "Get-Command *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "Get-Date *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "node --version",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "npm --version",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "python --version",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git diff *--output*",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "*>*",
+          "effect": "deny"
         }
-      ]
+      ],
+      "variant": "max"
     },
     "oracle": {
       "model": "opencode-go/muse-ember-1.1",
-      "variant": "max",
       "mode": "subagent",
       "permissions": [
         {
@@ -1235,34 +2019,199 @@
         },
         {
           "action": "shell",
-          "resource": "Remove-Item *",
+          "resource": "*",
           "effect": "deny"
         },
         {
           "action": "shell",
-          "resource": "Set-Content *",
+          "resource": "git status *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git diff *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git log *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git show *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git blame *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git rev-parse *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git branch",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git branch --show-current",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git branch --list *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git branch -a *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git branch -r *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git branch -v *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git remote",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git remote -v *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git remote show *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "ls *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "dir *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "pwd",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "cat *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "head *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "tail *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "rg *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "grep *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "Test-Path *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "Get-ChildItem *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "Get-Item *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "Get-Content *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "Select-Object *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "Select-String *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "Where-Object *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "Get-Command *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "Get-Date *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "node --version",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "npm --version",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "python --version",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git diff *--output*",
           "effect": "deny"
         },
         {
           "action": "shell",
-          "resource": "Clear-Content *",
-          "effect": "deny"
-        },
-        {
-          "action": "shell",
-          "resource": "Move-Item *",
-          "effect": "deny"
-        },
-        {
-          "action": "shell",
-          "resource": "Copy-Item *",
+          "resource": "*>*",
           "effect": "deny"
         }
-      ]
+      ],
+      "variant": "max"
     },
     "librarian": {
       "model": "opencode-go/muse-ember-1.1",
-      "variant": "max",
       "mode": "subagent",
       "permissions": [
         {
@@ -1277,34 +2226,199 @@
         },
         {
           "action": "shell",
-          "resource": "Remove-Item *",
+          "resource": "*",
           "effect": "deny"
         },
         {
           "action": "shell",
-          "resource": "Set-Content *",
+          "resource": "git status *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git diff *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git log *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git show *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git blame *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git rev-parse *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git branch",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git branch --show-current",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git branch --list *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git branch -a *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git branch -r *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git branch -v *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git remote",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git remote -v *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git remote show *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "ls *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "dir *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "pwd",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "cat *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "head *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "tail *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "rg *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "grep *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "Test-Path *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "Get-ChildItem *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "Get-Item *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "Get-Content *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "Select-Object *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "Select-String *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "Where-Object *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "Get-Command *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "Get-Date *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "node --version",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "npm --version",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "python --version",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git diff *--output*",
           "effect": "deny"
         },
         {
           "action": "shell",
-          "resource": "Clear-Content *",
-          "effect": "deny"
-        },
-        {
-          "action": "shell",
-          "resource": "Move-Item *",
-          "effect": "deny"
-        },
-        {
-          "action": "shell",
-          "resource": "Copy-Item *",
+          "resource": "*>*",
           "effect": "deny"
         }
-      ]
+      ],
+      "variant": "max"
     },
     "fixer": {
       "model": "opencode-go/muse-ember-1.1",
-      "variant": "max",
       "mode": "subagent",
       "permissions": [
         {
@@ -1313,40 +2427,205 @@
           "effect": "deny"
         },
         {
-          "action": "edit",
+          "action": "shell",
           "resource": "*",
           "effect": "deny"
         },
         {
           "action": "shell",
-          "resource": "Remove-Item *",
+          "resource": "git status *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git diff *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git log *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git show *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git blame *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git rev-parse *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git branch",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git branch --show-current",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git branch --list *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git branch -a *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git branch -r *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git branch -v *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git remote",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git remote -v *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git remote show *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "ls *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "dir *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "pwd",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "cat *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "head *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "tail *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "rg *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "grep *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "Test-Path *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "Get-ChildItem *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "Get-Item *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "Get-Content *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "Select-Object *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "Select-String *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "Where-Object *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "Get-Command *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "Get-Date *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "node --version",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "npm --version",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "python --version",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git diff *--output*",
           "effect": "deny"
         },
         {
           "action": "shell",
-          "resource": "Set-Content *",
+          "resource": "*>*",
           "effect": "deny"
         },
         {
-          "action": "shell",
-          "resource": "Clear-Content *",
-          "effect": "deny"
-        },
-        {
-          "action": "shell",
-          "resource": "Move-Item *",
-          "effect": "deny"
-        },
-        {
-          "action": "shell",
-          "resource": "Copy-Item *",
+          "action": "edit",
+          "resource": "*",
           "effect": "deny"
         }
-      ]
+      ],
+      "variant": "max"
     },
     "designer": {
       "model": "opencode-go/muse-ember-1.1",
-      "variant": "max",
       "mode": "subagent",
       "permissions": [
         {
@@ -1355,40 +2634,205 @@
           "effect": "deny"
         },
         {
-          "action": "edit",
+          "action": "shell",
           "resource": "*",
           "effect": "deny"
         },
         {
           "action": "shell",
-          "resource": "Remove-Item *",
+          "resource": "git status *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git diff *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git log *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git show *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git blame *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git rev-parse *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git branch",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git branch --show-current",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git branch --list *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git branch -a *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git branch -r *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git branch -v *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git remote",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git remote -v *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git remote show *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "ls *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "dir *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "pwd",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "cat *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "head *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "tail *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "rg *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "grep *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "Test-Path *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "Get-ChildItem *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "Get-Item *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "Get-Content *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "Select-Object *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "Select-String *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "Where-Object *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "Get-Command *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "Get-Date *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "node --version",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "npm --version",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "python --version",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git diff *--output*",
           "effect": "deny"
         },
         {
           "action": "shell",
-          "resource": "Set-Content *",
+          "resource": "*>*",
           "effect": "deny"
         },
         {
-          "action": "shell",
-          "resource": "Clear-Content *",
-          "effect": "deny"
-        },
-        {
-          "action": "shell",
-          "resource": "Move-Item *",
-          "effect": "deny"
-        },
-        {
-          "action": "shell",
-          "resource": "Copy-Item *",
+          "action": "edit",
+          "resource": "*",
           "effect": "deny"
         }
-      ]
+      ],
+      "variant": "max"
     },
     "observer": {
       "model": "opencode-go/muse-ember-1.1",
-      "variant": "max",
       "mode": "subagent",
       "permissions": [
         {
@@ -1403,34 +2847,199 @@
         },
         {
           "action": "shell",
-          "resource": "Remove-Item *",
+          "resource": "*",
           "effect": "deny"
         },
         {
           "action": "shell",
-          "resource": "Set-Content *",
+          "resource": "git status *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git diff *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git log *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git show *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git blame *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git rev-parse *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git branch",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git branch --show-current",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git branch --list *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git branch -a *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git branch -r *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git branch -v *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git remote",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git remote -v *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git remote show *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "ls *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "dir *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "pwd",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "cat *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "head *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "tail *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "rg *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "grep *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "Test-Path *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "Get-ChildItem *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "Get-Item *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "Get-Content *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "Select-Object *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "Select-String *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "Where-Object *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "Get-Command *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "Get-Date *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "node --version",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "npm --version",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "python --version",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git diff *--output*",
           "effect": "deny"
         },
         {
           "action": "shell",
-          "resource": "Clear-Content *",
-          "effect": "deny"
-        },
-        {
-          "action": "shell",
-          "resource": "Move-Item *",
-          "effect": "deny"
-        },
-        {
-          "action": "shell",
-          "resource": "Copy-Item *",
+          "resource": "*>*",
           "effect": "deny"
         }
-      ]
+      ],
+      "variant": "max"
     },
     "council": {
       "model": "opencode-go/muse-ember-1.1",
-      "variant": "max",
       "mode": "subagent",
       "permissions": [
         {
@@ -1440,34 +3049,199 @@
         },
         {
           "action": "shell",
-          "resource": "Remove-Item *",
+          "resource": "*",
           "effect": "deny"
         },
         {
           "action": "shell",
-          "resource": "Set-Content *",
+          "resource": "git status *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git diff *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git log *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git show *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git blame *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git rev-parse *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git branch",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git branch --show-current",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git branch --list *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git branch -a *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git branch -r *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git branch -v *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git remote",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git remote -v *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git remote show *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "ls *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "dir *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "pwd",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "cat *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "head *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "tail *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "rg *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "grep *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "Test-Path *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "Get-ChildItem *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "Get-Item *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "Get-Content *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "Select-Object *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "Select-String *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "Where-Object *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "Get-Command *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "Get-Date *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "node --version",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "npm --version",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "python --version",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git diff *--output*",
           "effect": "deny"
         },
         {
           "action": "shell",
-          "resource": "Clear-Content *",
-          "effect": "deny"
-        },
-        {
-          "action": "shell",
-          "resource": "Move-Item *",
-          "effect": "deny"
-        },
-        {
-          "action": "shell",
-          "resource": "Copy-Item *",
+          "resource": "*>*",
           "effect": "deny"
         }
-      ]
+      ],
+      "variant": "max"
     },
     "orchestrator": {
       "model": "opencode-go/muse-ember-1.1",
-      "variant": "max",
       "mode": "primary",
       "permissions": [
         {
@@ -1482,34 +3256,199 @@
         },
         {
           "action": "shell",
-          "resource": "Remove-Item *",
+          "resource": "*",
           "effect": "deny"
         },
         {
           "action": "shell",
-          "resource": "Set-Content *",
+          "resource": "git status *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git diff *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git log *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git show *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git blame *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git rev-parse *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git branch",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git branch --show-current",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git branch --list *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git branch -a *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git branch -r *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git branch -v *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git remote",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git remote -v *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git remote show *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "ls *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "dir *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "pwd",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "cat *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "head *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "tail *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "rg *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "grep *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "Test-Path *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "Get-ChildItem *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "Get-Item *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "Get-Content *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "Select-Object *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "Select-String *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "Where-Object *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "Get-Command *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "Get-Date *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "node --version",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "npm --version",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "python --version",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git diff *--output*",
           "effect": "deny"
         },
         {
           "action": "shell",
-          "resource": "Clear-Content *",
-          "effect": "deny"
-        },
-        {
-          "action": "shell",
-          "resource": "Move-Item *",
-          "effect": "deny"
-        },
-        {
-          "action": "shell",
-          "resource": "Copy-Item *",
+          "resource": "*>*",
           "effect": "deny"
         }
-      ]
+      ],
+      "variant": "max"
     },
     "code-reviewer": {
       "model": "opencode-go/muse-ember-1.1",
-      "variant": "max",
       "mode": "subagent",
       "permissions": [
         {
@@ -1524,34 +3463,199 @@
         },
         {
           "action": "shell",
-          "resource": "Remove-Item *",
+          "resource": "*",
           "effect": "deny"
         },
         {
           "action": "shell",
-          "resource": "Set-Content *",
+          "resource": "git status *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git diff *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git log *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git show *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git blame *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git rev-parse *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git branch",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git branch --show-current",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git branch --list *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git branch -a *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git branch -r *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git branch -v *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git remote",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git remote -v *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git remote show *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "ls *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "dir *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "pwd",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "cat *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "head *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "tail *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "rg *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "grep *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "Test-Path *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "Get-ChildItem *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "Get-Item *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "Get-Content *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "Select-Object *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "Select-String *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "Where-Object *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "Get-Command *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "Get-Date *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "node --version",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "npm --version",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "python --version",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git diff *--output*",
           "effect": "deny"
         },
         {
           "action": "shell",
-          "resource": "Clear-Content *",
-          "effect": "deny"
-        },
-        {
-          "action": "shell",
-          "resource": "Move-Item *",
-          "effect": "deny"
-        },
-        {
-          "action": "shell",
-          "resource": "Copy-Item *",
+          "resource": "*>*",
           "effect": "deny"
         }
-      ]
+      ],
+      "variant": "max"
     },
     "security-auditor": {
       "model": "opencode-go/muse-ember-1.1",
-      "variant": "max",
       "mode": "subagent",
       "permissions": [
         {
@@ -1566,34 +3670,214 @@
         },
         {
           "action": "shell",
-          "resource": "Remove-Item *",
+          "resource": "*",
           "effect": "deny"
         },
         {
           "action": "shell",
-          "resource": "Set-Content *",
+          "resource": "git status *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git diff *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git log *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git show *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git blame *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git rev-parse *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git branch",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git branch --show-current",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git branch --list *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git branch -a *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git branch -r *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git branch -v *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git remote",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git remote -v *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git remote show *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "ls *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "dir *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "pwd",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "cat *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "head *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "tail *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "rg *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "grep *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "Test-Path *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "Get-ChildItem *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "Get-Item *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "Get-Content *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "Select-Object *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "Select-String *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "Where-Object *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "Get-Command *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "Get-Date *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "node --version",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "npm --version",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "python --version",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "npm audit *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git diff *--output*",
           "effect": "deny"
         },
         {
           "action": "shell",
-          "resource": "Clear-Content *",
+          "resource": "*>*",
           "effect": "deny"
         },
         {
           "action": "shell",
-          "resource": "Move-Item *",
+          "resource": "npm audit *fix*",
           "effect": "deny"
         },
         {
           "action": "shell",
-          "resource": "Copy-Item *",
+          "resource": "*--fix*",
           "effect": "deny"
         }
-      ]
+      ],
+      "variant": "max"
     },
     "test-engineer": {
       "model": "opencode-go/muse-ember-1.1",
-      "variant": "max",
       "mode": "subagent",
       "permissions": [
         {
@@ -1608,34 +3892,199 @@
         },
         {
           "action": "shell",
-          "resource": "Remove-Item *",
+          "resource": "*",
           "effect": "deny"
         },
         {
           "action": "shell",
-          "resource": "Set-Content *",
+          "resource": "git status *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git diff *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git log *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git show *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git blame *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git rev-parse *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git branch",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git branch --show-current",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git branch --list *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git branch -a *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git branch -r *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git branch -v *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git remote",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git remote -v *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git remote show *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "ls *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "dir *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "pwd",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "cat *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "head *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "tail *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "rg *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "grep *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "Test-Path *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "Get-ChildItem *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "Get-Item *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "Get-Content *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "Select-Object *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "Select-String *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "Where-Object *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "Get-Command *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "Get-Date *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "node --version",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "npm --version",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "python --version",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git diff *--output*",
           "effect": "deny"
         },
         {
           "action": "shell",
-          "resource": "Clear-Content *",
-          "effect": "deny"
-        },
-        {
-          "action": "shell",
-          "resource": "Move-Item *",
-          "effect": "deny"
-        },
-        {
-          "action": "shell",
-          "resource": "Copy-Item *",
+          "resource": "*>*",
           "effect": "deny"
         }
-      ]
+      ],
+      "variant": "max"
     },
     "web-perf-auditor": {
       "model": "opencode-go/muse-ember-1.1",
-      "variant": "max",
       "mode": "subagent",
       "permissions": [
         {
@@ -1650,30 +4099,196 @@
         },
         {
           "action": "shell",
-          "resource": "Remove-Item *",
+          "resource": "*",
           "effect": "deny"
         },
         {
           "action": "shell",
-          "resource": "Set-Content *",
+          "resource": "git status *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git diff *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git log *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git show *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git blame *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git rev-parse *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git branch",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git branch --show-current",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git branch --list *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git branch -a *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git branch -r *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git branch -v *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git remote",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git remote -v *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git remote show *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "ls *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "dir *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "pwd",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "cat *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "head *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "tail *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "rg *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "grep *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "Test-Path *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "Get-ChildItem *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "Get-Item *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "Get-Content *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "Select-Object *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "Select-String *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "Where-Object *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "Get-Command *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "Get-Date *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "node --version",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "npm --version",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "python --version",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git diff *--output*",
           "effect": "deny"
         },
         {
           "action": "shell",
-          "resource": "Clear-Content *",
-          "effect": "deny"
-        },
-        {
-          "action": "shell",
-          "resource": "Move-Item *",
-          "effect": "deny"
-        },
-        {
-          "action": "shell",
-          "resource": "Copy-Item *",
+          "resource": "*>*",
           "effect": "deny"
         }
-      ]
+      ],
+      "variant": "max"
     }
   },
   "formatter": {
