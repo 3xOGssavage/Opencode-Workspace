@@ -569,18 +569,18 @@
   },
   "agent": {
     "build": {
-      "model": "opencode-go/muse-spark-1.3-contributor",
-      "variant": "xhigh",
+      "model": "opencode-go/muse-ember-1.1",
+      "variant": "max",
       "mode": "primary"
     },
     "plan": {
-      "model": "opencode-go/muse-spark-1.3-contributor",
-      "variant": "xhigh",
+      "model": "opencode-go/muse-ember-1.1",
+      "variant": "max",
       "mode": "primary"
     },
     "architect": {
-      "model": "opencode-go/muse-spark-1.3-contributor",
-      "variant": "xhigh",
+      "model": "opencode-go/muse-ember-1.1",
+      "variant": "max",
       "mode": "subagent",
       "permission": {
         "edit": "deny",
@@ -594,8 +594,8 @@
       }
     },
     "reviewer": {
-      "model": "opencode-go/muse-spark-1.3-contributor",
-      "variant": "xhigh",
+      "model": "opencode-go/muse-ember-1.1",
+      "variant": "max",
       "mode": "subagent",
       "permission": {
         "vercel_*": "deny",
@@ -610,8 +610,8 @@
       }
     },
     "tester": {
-      "model": "opencode-go/muse-spark-1.3-contributor",
-      "variant": "xhigh",
+      "model": "opencode-go/muse-ember-1.1",
+      "variant": "max",
       "mode": "subagent",
       "permission": {
         "vercel_*": "deny",
@@ -626,8 +626,8 @@
       }
     },
     "explorer": {
-      "model": "opencode-go/muse-spark-1.3-contributor",
-      "variant": "xhigh",
+      "model": "opencode-go/muse-ember-1.1",
+      "variant": "max",
       "mode": "subagent",
       "permission": {
         "vercel_*": "deny",
@@ -636,8 +636,8 @@
       }
     },
     "oracle": {
-      "model": "opencode-go/muse-spark-1.3-contributor",
-      "variant": "xhigh",
+      "model": "opencode-go/muse-ember-1.1",
+      "variant": "max",
       "mode": "subagent",
       "permission": {
         "edit": "deny",
@@ -651,8 +651,8 @@
       }
     },
     "librarian": {
-      "model": "opencode-go/muse-spark-1.3-contributor",
-      "variant": "xhigh",
+      "model": "opencode-go/muse-ember-1.1",
+      "variant": "max",
       "mode": "subagent",
       "permission": {
         "vercel_*": "deny",
@@ -667,8 +667,8 @@
       }
     },
     "fixer": {
-      "model": "opencode-go/muse-spark-1.3-contributor",
-      "variant": "xhigh",
+      "model": "opencode-go/muse-ember-1.1",
+      "variant": "max",
       "mode": "subagent",
       "permission": {
         "vercel_*": "deny",
@@ -683,8 +683,8 @@
       }
     },
     "designer": {
-      "model": "opencode-go/muse-spark-1.3-contributor",
-      "variant": "xhigh",
+      "model": "opencode-go/muse-ember-1.1",
+      "variant": "max",
       "mode": "subagent",
       "permission": {
         "vercel_*": "deny",
@@ -699,8 +699,8 @@
       }
     },
     "observer": {
-      "model": "opencode-go/muse-spark-1.3-contributor",
-      "variant": "xhigh",
+      "model": "opencode-go/muse-ember-1.1",
+      "variant": "max",
       "mode": "subagent",
       "permission": {
         "vercel_*": "deny",
@@ -715,8 +715,8 @@
       }
     },
     "council": {
-      "model": "opencode-go/muse-spark-1.3-contributor",
-      "variant": "xhigh",
+      "model": "opencode-go/muse-ember-1.1",
+      "variant": "max",
       "mode": "subagent",
       "permission": {
         "edit": "deny",
@@ -730,8 +730,8 @@
       }
     },
     "orchestrator": {
-      "model": "opencode-go/muse-spark-1.3-contributor",
-      "variant": "xhigh",
+      "model": "opencode-go/muse-ember-1.1",
+      "variant": "max",
       "mode": "primary",
       "permission": {
         "vercel_*": "deny",
@@ -746,8 +746,8 @@
       }
     },
     "code-reviewer": {
-      "model": "opencode-go/muse-spark-1.3-contributor",
-      "variant": "xhigh",
+      "model": "opencode-go/muse-ember-1.1",
+      "variant": "max",
       "mode": "subagent",
       "permission": {
         "vercel_*": "deny",
@@ -762,8 +762,8 @@
       }
     },
     "security-auditor": {
-      "model": "opencode-go/muse-spark-1.3-contributor",
-      "variant": "xhigh",
+      "model": "opencode-go/muse-ember-1.1",
+      "variant": "max",
       "mode": "subagent",
       "permission": {
         "vercel_*": "deny",
@@ -778,8 +778,8 @@
       }
     },
     "test-engineer": {
-      "model": "opencode-go/muse-spark-1.3-contributor",
-      "variant": "xhigh",
+      "model": "opencode-go/muse-ember-1.1",
+      "variant": "max",
       "mode": "subagent",
       "permission": {
         "vercel_*": "deny",
@@ -794,8 +794,8 @@
       }
     },
     "web-perf-auditor": {
-      "model": "opencode-go/muse-spark-1.3-contributor",
-      "variant": "xhigh",
+      "model": "opencode-go/muse-ember-1.1",
+      "variant": "max",
       "mode": "subagent",
       "permission": {
         "vercel_*": "deny",
@@ -980,10 +980,9 @@
     }
   },
   "plugin": [
-    "superpowers@git+https://github.com/obra/superpowers.git#d884ae04edebef577e82ff7c4e143debd0bbec99",
-    "opencode-notify",
-    "envsitter-guard",
-    "@dietrichgebert/ponytail"
+    "superpowers@git+https://github.com/obra/superpowers.git#522986dabe61efd8bee711a6ffe30df679cf6195",
+    "envsitter-guard@0.1.1",
+    "@dietrichgebert/ponytail@5.4.0"
   ],
   "tool_output": {
     "max_lines": 200,
