@@ -2,162 +2,664 @@
   "$schema": "https://opencode.ai/config.json",
   "username": "dev",
   "default_agent": "build",
-  "instructions": ["AGENTS.md"],
+  "instructions": [
+    "AGENTS.md"
+  ],
   "share": "disabled",
   "autoupdate": "notify",
-  "snapshot": true,
-  "skills": {
-    "paths": [
-      "F:\\CD\\Opencode\\.opencode\\skills",
-      "F:\\CD\\Opencode\\.opencode\\agent-skills\\skills",
-      "F:\\CD\\Opencode\\.opencode\\last30days-skill\\skills",
-      "F:\\CD\\Opencode\\.opencode\\vercel-agent-skills\\skills",
-      "F:\\CD\\Opencode\\.opencode\\anthropic-skills\\skills",
-      "F:\\CD\\Opencode\\.agents\\skills",
-      "C:\\Users\\user\\.agents\\skills",
-      "C:\\Users\\user\\.config\\opencode\\skills"
-    ]
-  },
-  "permission": {
-    "edit": {
-      "*": "allow",
-      "F:\\CD\\Opencode\\opencode.json": "deny",
-      "F:\\CD\\Opencode\\AGENTS.md": "deny",
-      "F:\\CD\\Opencode\\.opencode\\memory.jsonl": "deny"
+  "snapshots": true,
+  "skills": [
+    "F:\\CD\\Opencode\\.opencode\\skills",
+    "F:\\CD\\Opencode\\.opencode\\agent-skills\\skills",
+    "F:\\CD\\Opencode\\.opencode\\last30days-skill\\skills",
+    "F:\\CD\\Opencode\\.opencode\\vercel-agent-skills\\skills",
+    "F:\\CD\\Opencode\\.opencode\\anthropic-skills\\skills",
+    "F:\\CD\\Opencode\\.agents\\skills",
+    "C:\\Users\\user\\.agents\\skills",
+    "C:\\Users\\user\\.config\\opencode\\skills"
+  ],
+  "permissions": [
+    {
+      "action": "edit",
+      "resource": "*",
+      "effect": "allow"
     },
-    "bash": {
-      "*": "ask",
-      "git status *": "allow",
-      "git diff *": "allow",
-      "git log *": "allow",
-      "git show *": "allow",
-      "git branch *": "allow",
-      "git remote *": "allow",
-      "ls *": "allow",
-      "dir *": "allow",
-      "pwd": "allow",
-      "cat *": "allow",
-      "head *": "allow",
-      "tail *": "allow",
-      "echo *": "allow",
-      "Test-Path *": "allow",
-      "Get-ChildItem *": "allow",
-      "Get-Item *": "allow",
-      "Get-Content *": "allow",
-      "Select-Object *": "allow",
-      "Select-String *": "allow",
-      "Where-Object *": "allow",
-      "Get-Command *": "allow",
-      "Get-Date *": "allow",
-      "node --version": "allow",
-      "npm --version": "allow",
-      "python --version": "allow",
-      "node -e *": "allow",
-      "npx *": "allow",
-      "npm install *": "allow",
-      "npm run *": "allow",
-      "npm test *": "allow",
-      "npm exec *": "allow",
-      "tsc *": "allow",
-      "tsx *": "allow",
-      "git add *": "allow",
-      "git commit *": "allow",
-      "git checkout *": "allow",
-      "git switch *": "allow",
-      "git merge *": "allow",
-      "git rebase *": "allow",
-      "git pull *": "allow",
-      "git fetch *": "allow",
-      "git stash *": "allow",
-      "git worktree *": "allow",
-      "git tag *": "allow",
-      "git push": "ask",
-      "git push *": "ask",
-      "git reset --hard *": "ask",
-      "git clean -fd *": "ask",
-      "Remove-Item *": "ask",
-      "New-Item *": "allow",
-      "Copy-Item *": "ask",
-      "Move-Item *": "ask",
-      "Set-Content *": "allow",
-      "Add-Content *": "allow",
-      "Clear-Content *": "ask",
-      "python *": "allow",
-      "F:\\CD\\Opencode\\.opencode\\browser_use\\.venv\\Scripts\\python.exe *": "allow",
-      "& *python.exe*": "allow",
-      "Get-CimInstance *": "allow",
-      "Get-Process *": "allow",
-      "tasklist *": "allow",
-      "Stop-Process *": "allow",
-      "Start-Process *": "allow",
-      "taskkill *": "allow",
-      "Get-NetTCPConnection *": "allow",
-      "Get-NetUDPEndpoint *": "allow",
-      "Invoke-WebRequest *": "allow",
-      "iwr *": "allow",
-      "Add-Type *": "allow",
-      "pip *": "allow",
-      "pip3 *": "allow",
-      "uv *": "allow",
-      "uvx *": "allow",
-      "cargo *": "allow",
-      "rustc *": "allow",
-      "go *": "allow",
-      "dotnet *": "allow",
-      "mvn *": "allow",
-      "gradle *": "allow",
-      "make *": "allow",
-      "cmake *": "allow",
-      "docker *": "ask",
-      "docker-compose *": "ask",
-      "kubectl *": "allow",
-      "terraform *": "allow",
-      "prettier *": "allow",
-      "eslint *": "allow",
-      "black *": "allow",
-      "ruff *": "allow",
-      "mypy *": "allow",
-      "pyright *": "allow",
-      "curl *": "allow",
-      "wget *": "allow"
+    {
+      "action": "edit",
+      "resource": "F:\\CD\\Opencode\\opencode.json",
+      "effect": "deny"
     },
-    "webfetch": "allow",
-    "vercel_add_project_domain": "deny",
-    "vercel_create_deployment": "ask",
-    "vercel_create_drain": "ask",
-    "vercel_create_kms_issuer": "ask",
-    "vercel_create_project": "ask",
-    "vercel_create_record": "ask",
-    "vercel_edit_route": "deny",
-    "vercel_get_vercel_ci_invocation_tree": "deny",
-    "vercel_get_vercel_ci_job_run_logs": "deny",
-    "vercel_get_vercel_ci_task_run_logs": "deny",
-    "vercel_list_bulk_redirects": "ask",
-    "vercel_list_deployment_events": "deny",
-    "vercel_list_project_routes": "ask",
-    "vercel_create_flag": "deny",
-    "vercel_update_flag": "deny",
-    "vercel_update_flag_segment": "deny",
-    "vercel_create_sandboxes_v2": "ask",
-    "vercel_create_sandboxes_v3": "ask",
-    "vercel_create_sandboxes_v4": "ask",
-    "vercel_update_sandbox": "ask",
-    "vercel_put_firewall_config": "ask",
-    "vercel_update_project": "ask",
-    "vercel_update_session_network_policy": "ask",
-    "vercel_create_connector": "ask",
-    "vercel_update_firewall_config": "ask",
-    "external_directory": {
-      "F:\\CD\\**": "allow",
-      "C:\\Users\\user\\AppData\\Local\\Temp\\opencode\\**": "allow",
-      "*": "ask"
+    {
+      "action": "edit",
+      "resource": "F:\\CD\\Opencode\\AGENTS.md",
+      "effect": "deny"
+    },
+    {
+      "action": "edit",
+      "resource": "F:\\CD\\Opencode\\.opencode\\memory.jsonl",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "*",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "git status *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "git diff *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "git log *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "git show *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "git branch *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "git remote *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "ls *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "dir *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "pwd",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "cat *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "head *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "tail *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "echo *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "Test-Path *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "Get-ChildItem *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "Get-Item *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "Get-Content *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "Select-Object *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "Select-String *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "Where-Object *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "Get-Command *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "Get-Date *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "node --version",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "npm --version",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "python --version",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "node -e *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "npx *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "npm install *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "npm run *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "npm test *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "npm exec *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "tsc *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "tsx *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "git add *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "git commit *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "git checkout *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "git switch *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "git merge *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "git rebase *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "git pull *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "git fetch *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "git stash *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "git worktree *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "git tag *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "git push",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "git push *",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "git reset --hard *",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "git clean -fd *",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "Remove-Item *",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "New-Item *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "Copy-Item *",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "Move-Item *",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "Set-Content *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "Add-Content *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "Clear-Content *",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "python *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "F:\\CD\\Opencode\\.opencode\\browser_use\\.venv\\Scripts\\python.exe *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "& *python.exe*",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "Get-CimInstance *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "Get-Process *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "tasklist *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "Stop-Process *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "Start-Process *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "taskkill *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "Get-NetTCPConnection *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "Get-NetUDPEndpoint *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "Invoke-WebRequest *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "iwr *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "Add-Type *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "pip *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "pip3 *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "uv *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "uvx *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "cargo *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "rustc *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "go *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "dotnet *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "mvn *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "gradle *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "make *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "cmake *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "docker *",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "docker-compose *",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "kubectl *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "terraform *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "prettier *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "eslint *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "black *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "ruff *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "mypy *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "pyright *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "curl *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "wget *",
+      "effect": "allow"
+    },
+    {
+      "action": "webfetch",
+      "resource": "*",
+      "effect": "allow"
+    },
+    {
+      "action": "vercel_add_project_domain",
+      "resource": "*",
+      "effect": "deny"
+    },
+    {
+      "action": "vercel_create_deployment",
+      "resource": "*",
+      "effect": "ask"
+    },
+    {
+      "action": "vercel_create_drain",
+      "resource": "*",
+      "effect": "ask"
+    },
+    {
+      "action": "vercel_create_kms_issuer",
+      "resource": "*",
+      "effect": "ask"
+    },
+    {
+      "action": "vercel_create_project",
+      "resource": "*",
+      "effect": "ask"
+    },
+    {
+      "action": "vercel_create_record",
+      "resource": "*",
+      "effect": "ask"
+    },
+    {
+      "action": "vercel_edit_route",
+      "resource": "*",
+      "effect": "deny"
+    },
+    {
+      "action": "vercel_get_vercel_ci_invocation_tree",
+      "resource": "*",
+      "effect": "deny"
+    },
+    {
+      "action": "vercel_get_vercel_ci_job_run_logs",
+      "resource": "*",
+      "effect": "deny"
+    },
+    {
+      "action": "vercel_get_vercel_ci_task_run_logs",
+      "resource": "*",
+      "effect": "deny"
+    },
+    {
+      "action": "vercel_list_bulk_redirects",
+      "resource": "*",
+      "effect": "ask"
+    },
+    {
+      "action": "vercel_list_deployment_events",
+      "resource": "*",
+      "effect": "deny"
+    },
+    {
+      "action": "vercel_list_project_routes",
+      "resource": "*",
+      "effect": "ask"
+    },
+    {
+      "action": "vercel_create_flag",
+      "resource": "*",
+      "effect": "deny"
+    },
+    {
+      "action": "vercel_update_flag",
+      "resource": "*",
+      "effect": "deny"
+    },
+    {
+      "action": "vercel_update_flag_segment",
+      "resource": "*",
+      "effect": "deny"
+    },
+    {
+      "action": "vercel_create_sandboxes_v2",
+      "resource": "*",
+      "effect": "ask"
+    },
+    {
+      "action": "vercel_create_sandboxes_v3",
+      "resource": "*",
+      "effect": "ask"
+    },
+    {
+      "action": "vercel_create_sandboxes_v4",
+      "resource": "*",
+      "effect": "ask"
+    },
+    {
+      "action": "vercel_update_sandbox",
+      "resource": "*",
+      "effect": "ask"
+    },
+    {
+      "action": "vercel_put_firewall_config",
+      "resource": "*",
+      "effect": "ask"
+    },
+    {
+      "action": "vercel_update_project",
+      "resource": "*",
+      "effect": "ask"
+    },
+    {
+      "action": "vercel_update_session_network_policy",
+      "resource": "*",
+      "effect": "ask"
+    },
+    {
+      "action": "vercel_create_connector",
+      "resource": "*",
+      "effect": "ask"
+    },
+    {
+      "action": "vercel_update_firewall_config",
+      "resource": "*",
+      "effect": "ask"
+    },
+    {
+      "action": "external_directory",
+      "resource": "F:\\CD\\**",
+      "effect": "allow"
+    },
+    {
+      "action": "external_directory",
+      "resource": "C:\\Users\\user\\AppData\\Local\\Temp\\opencode\\**",
+      "effect": "allow"
+    },
+    {
+      "action": "external_directory",
+      "resource": "*",
+      "effect": "ask"
     }
-  },
-  "provider": {
+  ],
+  "providers": {
     "hcnsec": {
-      "npm": "@ai-sdk/openai-compatible",
+      "package": "aisdk:@ai-sdk/openai-compatible",
       "name": "HuanCheng",
-      "options": {
+      "settings": {
         "baseURL": "https://api.hcnsec.cn/v1",
         "apiKey": "{env:HCNSEC_API_KEY}"
       },
@@ -249,9 +751,9 @@
       }
     },
     "aihubmix": {
-      "npm": "@ai-sdk/openai-compatible",
+      "package": "aisdk:@ai-sdk/openai-compatible",
       "name": "AIHubMix",
-      "options": {
+      "settings": {
         "baseURL": "https://aihubmix.com/v1",
         "apiKey": "{env:AIHUBMIX_API_KEY}"
       },
@@ -567,7 +1069,7 @@
       }
     }
   },
-  "agent": {
+  "agents": {
     "build": {
       "model": "opencode-go/muse-ember-1.1",
       "variant": "max",
@@ -582,247 +1084,605 @@
       "model": "opencode-go/muse-ember-1.1",
       "variant": "max",
       "mode": "subagent",
-      "permission": {
-        "edit": "deny",
-        "bash": {
-          "Remove-Item *": "deny",
-          "Set-Content *": "deny",
-          "Clear-Content *": "deny",
-          "Move-Item *": "deny",
-          "Copy-Item *": "deny"
+      "permissions": [
+        {
+          "action": "edit",
+          "resource": "*",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "Remove-Item *",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "Set-Content *",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "Clear-Content *",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "Move-Item *",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "Copy-Item *",
+          "effect": "deny"
         }
-      }
+      ]
     },
     "reviewer": {
       "model": "opencode-go/muse-ember-1.1",
       "variant": "max",
       "mode": "subagent",
-      "permission": {
-        "vercel_*": "deny",
-        "edit": "deny",
-        "bash": {
-          "Remove-Item *": "deny",
-          "Set-Content *": "deny",
-          "Clear-Content *": "deny",
-          "Move-Item *": "deny",
-          "Copy-Item *": "deny"
+      "permissions": [
+        {
+          "action": "vercel_*",
+          "resource": "*",
+          "effect": "deny"
+        },
+        {
+          "action": "edit",
+          "resource": "*",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "Remove-Item *",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "Set-Content *",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "Clear-Content *",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "Move-Item *",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "Copy-Item *",
+          "effect": "deny"
         }
-      }
+      ]
     },
     "tester": {
       "model": "opencode-go/muse-ember-1.1",
       "variant": "max",
       "mode": "subagent",
-      "permission": {
-        "vercel_*": "deny",
-        "edit": "deny",
-        "bash": {
-          "Remove-Item *": "deny",
-          "Set-Content *": "deny",
-          "Clear-Content *": "deny",
-          "Move-Item *": "deny",
-          "Copy-Item *": "deny"
+      "permissions": [
+        {
+          "action": "vercel_*",
+          "resource": "*",
+          "effect": "deny"
+        },
+        {
+          "action": "edit",
+          "resource": "*",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "Remove-Item *",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "Set-Content *",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "Clear-Content *",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "Move-Item *",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "Copy-Item *",
+          "effect": "deny"
         }
-      }
+      ]
     },
     "explorer": {
       "model": "opencode-go/muse-ember-1.1",
       "variant": "max",
       "mode": "subagent",
-      "permission": {
-        "vercel_*": "deny",
-        "edit": "deny",
-        "bash": "allow"
-      }
+      "permissions": [
+        {
+          "action": "vercel_*",
+          "resource": "*",
+          "effect": "deny"
+        },
+        {
+          "action": "edit",
+          "resource": "*",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "*",
+          "effect": "allow"
+        }
+      ]
     },
     "oracle": {
       "model": "opencode-go/muse-ember-1.1",
       "variant": "max",
       "mode": "subagent",
-      "permission": {
-        "edit": "deny",
-        "bash": {
-          "Remove-Item *": "deny",
-          "Set-Content *": "deny",
-          "Clear-Content *": "deny",
-          "Move-Item *": "deny",
-          "Copy-Item *": "deny"
+      "permissions": [
+        {
+          "action": "edit",
+          "resource": "*",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "Remove-Item *",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "Set-Content *",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "Clear-Content *",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "Move-Item *",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "Copy-Item *",
+          "effect": "deny"
         }
-      }
+      ]
     },
     "librarian": {
       "model": "opencode-go/muse-ember-1.1",
       "variant": "max",
       "mode": "subagent",
-      "permission": {
-        "vercel_*": "deny",
-        "edit": "deny",
-        "bash": {
-          "Remove-Item *": "deny",
-          "Set-Content *": "deny",
-          "Clear-Content *": "deny",
-          "Move-Item *": "deny",
-          "Copy-Item *": "deny"
+      "permissions": [
+        {
+          "action": "vercel_*",
+          "resource": "*",
+          "effect": "deny"
+        },
+        {
+          "action": "edit",
+          "resource": "*",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "Remove-Item *",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "Set-Content *",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "Clear-Content *",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "Move-Item *",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "Copy-Item *",
+          "effect": "deny"
         }
-      }
+      ]
     },
     "fixer": {
       "model": "opencode-go/muse-ember-1.1",
       "variant": "max",
       "mode": "subagent",
-      "permission": {
-        "vercel_*": "deny",
-        "edit": "deny",
-        "bash": {
-          "Remove-Item *": "deny",
-          "Set-Content *": "deny",
-          "Clear-Content *": "deny",
-          "Move-Item *": "deny",
-          "Copy-Item *": "deny"
+      "permissions": [
+        {
+          "action": "vercel_*",
+          "resource": "*",
+          "effect": "deny"
+        },
+        {
+          "action": "edit",
+          "resource": "*",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "Remove-Item *",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "Set-Content *",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "Clear-Content *",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "Move-Item *",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "Copy-Item *",
+          "effect": "deny"
         }
-      }
+      ]
     },
     "designer": {
       "model": "opencode-go/muse-ember-1.1",
       "variant": "max",
       "mode": "subagent",
-      "permission": {
-        "vercel_*": "deny",
-        "edit": "deny",
-        "bash": {
-          "Remove-Item *": "deny",
-          "Set-Content *": "deny",
-          "Clear-Content *": "deny",
-          "Move-Item *": "deny",
-          "Copy-Item *": "deny"
+      "permissions": [
+        {
+          "action": "vercel_*",
+          "resource": "*",
+          "effect": "deny"
+        },
+        {
+          "action": "edit",
+          "resource": "*",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "Remove-Item *",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "Set-Content *",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "Clear-Content *",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "Move-Item *",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "Copy-Item *",
+          "effect": "deny"
         }
-      }
+      ]
     },
     "observer": {
       "model": "opencode-go/muse-ember-1.1",
       "variant": "max",
       "mode": "subagent",
-      "permission": {
-        "vercel_*": "deny",
-        "edit": "deny",
-        "bash": {
-          "Remove-Item *": "deny",
-          "Set-Content *": "deny",
-          "Clear-Content *": "deny",
-          "Move-Item *": "deny",
-          "Copy-Item *": "deny"
+      "permissions": [
+        {
+          "action": "vercel_*",
+          "resource": "*",
+          "effect": "deny"
+        },
+        {
+          "action": "edit",
+          "resource": "*",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "Remove-Item *",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "Set-Content *",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "Clear-Content *",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "Move-Item *",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "Copy-Item *",
+          "effect": "deny"
         }
-      }
+      ]
     },
     "council": {
       "model": "opencode-go/muse-ember-1.1",
       "variant": "max",
       "mode": "subagent",
-      "permission": {
-        "edit": "deny",
-        "bash": {
-          "Remove-Item *": "deny",
-          "Set-Content *": "deny",
-          "Clear-Content *": "deny",
-          "Move-Item *": "deny",
-          "Copy-Item *": "deny"
+      "permissions": [
+        {
+          "action": "edit",
+          "resource": "*",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "Remove-Item *",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "Set-Content *",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "Clear-Content *",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "Move-Item *",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "Copy-Item *",
+          "effect": "deny"
         }
-      }
+      ]
     },
     "orchestrator": {
       "model": "opencode-go/muse-ember-1.1",
       "variant": "max",
       "mode": "primary",
-      "permission": {
-        "vercel_*": "deny",
-        "edit": "deny",
-        "bash": {
-          "Remove-Item *": "deny",
-          "Set-Content *": "deny",
-          "Clear-Content *": "deny",
-          "Move-Item *": "deny",
-          "Copy-Item *": "deny"
+      "permissions": [
+        {
+          "action": "vercel_*",
+          "resource": "*",
+          "effect": "deny"
+        },
+        {
+          "action": "edit",
+          "resource": "*",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "Remove-Item *",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "Set-Content *",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "Clear-Content *",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "Move-Item *",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "Copy-Item *",
+          "effect": "deny"
         }
-      }
+      ]
     },
     "code-reviewer": {
       "model": "opencode-go/muse-ember-1.1",
       "variant": "max",
       "mode": "subagent",
-      "permission": {
-        "vercel_*": "deny",
-        "edit": "deny",
-        "bash": {
-          "Remove-Item *": "deny",
-          "Set-Content *": "deny",
-          "Clear-Content *": "deny",
-          "Move-Item *": "deny",
-          "Copy-Item *": "deny"
+      "permissions": [
+        {
+          "action": "vercel_*",
+          "resource": "*",
+          "effect": "deny"
+        },
+        {
+          "action": "edit",
+          "resource": "*",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "Remove-Item *",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "Set-Content *",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "Clear-Content *",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "Move-Item *",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "Copy-Item *",
+          "effect": "deny"
         }
-      }
+      ]
     },
     "security-auditor": {
       "model": "opencode-go/muse-ember-1.1",
       "variant": "max",
       "mode": "subagent",
-      "permission": {
-        "vercel_*": "deny",
-        "edit": "deny",
-        "bash": {
-          "Remove-Item *": "deny",
-          "Set-Content *": "deny",
-          "Clear-Content *": "deny",
-          "Move-Item *": "deny",
-          "Copy-Item *": "deny"
+      "permissions": [
+        {
+          "action": "vercel_*",
+          "resource": "*",
+          "effect": "deny"
+        },
+        {
+          "action": "edit",
+          "resource": "*",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "Remove-Item *",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "Set-Content *",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "Clear-Content *",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "Move-Item *",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "Copy-Item *",
+          "effect": "deny"
         }
-      }
+      ]
     },
     "test-engineer": {
       "model": "opencode-go/muse-ember-1.1",
       "variant": "max",
       "mode": "subagent",
-      "permission": {
-        "vercel_*": "deny",
-        "edit": "deny",
-        "bash": {
-          "Remove-Item *": "deny",
-          "Set-Content *": "deny",
-          "Clear-Content *": "deny",
-          "Move-Item *": "deny",
-          "Copy-Item *": "deny"
+      "permissions": [
+        {
+          "action": "vercel_*",
+          "resource": "*",
+          "effect": "deny"
+        },
+        {
+          "action": "edit",
+          "resource": "*",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "Remove-Item *",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "Set-Content *",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "Clear-Content *",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "Move-Item *",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "Copy-Item *",
+          "effect": "deny"
         }
-      }
+      ]
     },
     "web-perf-auditor": {
       "model": "opencode-go/muse-ember-1.1",
       "variant": "max",
       "mode": "subagent",
-      "permission": {
-        "vercel_*": "deny",
-        "edit": "deny",
-        "bash": {
-          "Remove-Item *": "deny",
-          "Set-Content *": "deny",
-          "Clear-Content *": "deny",
-          "Move-Item *": "deny",
-          "Copy-Item *": "deny"
+      "permissions": [
+        {
+          "action": "vercel_*",
+          "resource": "*",
+          "effect": "deny"
+        },
+        {
+          "action": "edit",
+          "resource": "*",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "Remove-Item *",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "Set-Content *",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "Clear-Content *",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "Move-Item *",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "Copy-Item *",
+          "effect": "deny"
         }
-      }
-    }
-  },
-  "lsp": {
-    "typescript-language-server": {
-      "command": ["typescript-language-server", "--stdio"],
-      "extensions": [".ts", ".tsx", ".js", ".jsx"]
-    },
-    "pyright": {
-      "command": ["pyright-langserver", "--stdio"],
-      "extensions": [".py", ".pyi"]
+      ]
     }
   },
   "formatter": {
     "prettier": {
-      "command": ["prettier", "--write", "$FILE"],
+      "command": [
+        "prettier",
+        "--write",
+        "$FILE"
+      ],
       "extensions": [
         ".js",
         ".jsx",
@@ -838,151 +1698,164 @@
     }
   },
   "mcp": {
-    "context7": {
-      "type": "local",
-      "command": ["npx", "-y", "@upstash/context7-mcp"],
-      "enabled": true
-    },
-    "playwright": {
-      "type": "local",
-      "command": ["npx", "-y", "@playwright/mcp"],
-      "enabled": true,
-      "env": {
-        "BROWSER": "chromium"
-      }
-    },
-    "memory": {
-      "type": "local",
-      "command": ["F:\\CD\\Opencode\\.opencode\\memory-mcp-wrapper.bat"],
-      "enabled": true
-    },
-    "tavily": {
-      "type": "local",
-      "command": [
-        "node",
-        "F:\\CD\\Opencode\\.opencode\\tools\\tavily-rotator\\launcher.mjs"
-      ],
-      "enabled": true,
-      "timeout": 120000,
-      "env": {
-        "TAVILY_DEFAULT_DEPTH": "advanced"
-      }
-    },
-    "filesystem": {
-      "type": "local",
-      "command": [
-        "npx",
-        "-y",
-        "@modelcontextprotocol/server-filesystem",
-        "F:\\CD"
-      ],
-      "enabled": true
-    },
-    "chrome-devtools": {
-      "type": "local",
-      "command": ["npx", "-y", "chrome-devtools-mcp@latest"],
-      "enabled": true
-    },
-    "sentry": {
-      "type": "remote",
-      "url": "https://mcp.sentry.dev/mcp",
-      "enabled": true
-    },
-    "supabase": {
-      "type": "remote",
-      "url": "https://mcp.supabase.com/mcp?features=database,docs,debugging,development,functions,storage&read_only=true",
-      "headers": {
-        "Authorization": "Bearer {env:SUPABASE_ACCESS_TOKEN}"
+    "servers": {
+      "context7": {
+        "type": "local",
+        "command": [
+          "npx",
+          "-y",
+          "@upstash/context7-mcp"
+        ]
       },
-      "enabled": true
-    },
-    "supabase-admin": {
-      "type": "remote",
-      "url": "https://mcp.supabase.com/mcp?features=database,docs,debugging,development,functions,storage",
-      "headers": {
-        "Authorization": "Bearer {env:SUPABASE_ACCESS_TOKEN}"
+      "playwright": {
+        "type": "local",
+        "command": [
+          "npx",
+          "-y",
+          "@playwright/mcp"
+        ],
+        "env": {
+          "BROWSER": "chromium"
+        }
       },
-      "enabled": true
-    },
-    "cloudflare-api": {
-      "type": "remote",
-      "url": "https://mcp.cloudflare.com/mcp",
-      "enabled": true,
-      "timeout": 120000,
-      "oauth": false,
-      "headers": {
-        "Authorization": "Bearer {env:CLOUDFLARE_API_TOKEN}"
-      }
-    },
-    "grep": {
-      "type": "remote",
-      "url": "https://mcp.grep.app",
-      "enabled": true
-    },
-    "github": {
-      "type": "local",
-      "command": [
-        "F:\\CD\\Opencode\\.opencode\\github-mcp-server\\github-mcp-server.exe",
-        "stdio",
-        "--toolsets",
-        "all"
-      ],
-      "enabled": true,
-      "env": {
-        "GITHUB_PERSONAL_ACCESS_TOKEN": "{env:GITHUB_PERSONAL_ACCESS_TOKEN}"
-      }
-    },
-    "vercel": {
-      "type": "remote",
-      "url": "https://mcp.vercel.com",
-      "enabled": true
-    },
-    "vision-tool": {
-      "type": "local",
-      "command": [
-        "python",
-        "F:\\CD\\Opencode\\.opencode\\tools\\vision-tool\\vision_mcp_server.py"
-      ],
-      "enabled": true,
-      "timeout": 60000,
-      "env": {
-        "GEMINI_API_KEY": "{env:GEMINI_API_KEY}"
-      }
-    },
-    "ddddocr": {
-      "type": "local",
-      "command": [
-        "F:\\CD\\Opencode\\.opencode\\browser_use\\.venv\\Scripts\\python.exe",
-        "F:\\CD\\Opencode\\.opencode\\tools\\ddddocr-mcp-server.py"
-      ],
-      "enabled": true,
-      "timeout": 60000,
-      "env": {
-        "PYTHONIOENCODING": "utf-8"
-      }
-    },
-    "trailcode": {
-      "type": "local",
-      "command": ["npx", "-y", "@nanonets/graft@0.15.0", "mcp"],
-      "enabled": true,
-      "env": {
-        "DO_NOT_TRACK": "1"
-      }
-    },
-    "n8n": {
-      "type": "remote",
-      "url": "https://neodevstudio-n8n.hf.space/mcp-server/http",
-      "enabled": true,
-      "timeout": 120000,
-      "headers": {
-        "Authorization": "Bearer {env:N8N_API_KEY}"
+      "memory": {
+        "type": "local",
+        "command": [
+          "F:\\CD\\Opencode\\.opencode\\memory-mcp-wrapper.bat"
+        ]
+      },
+      "tavily": {
+        "type": "local",
+        "command": [
+          "node",
+          "F:\\CD\\Opencode\\.opencode\\tools\\tavily-rotator\\launcher.mjs"
+        ],
+        "timeout": 120000,
+        "env": {
+          "TAVILY_DEFAULT_DEPTH": "advanced"
+        }
+      },
+      "filesystem": {
+        "type": "local",
+        "command": [
+          "npx",
+          "-y",
+          "@modelcontextprotocol/server-filesystem",
+          "F:\\CD"
+        ]
+      },
+      "chrome-devtools": {
+        "type": "local",
+        "command": [
+          "npx",
+          "-y",
+          "chrome-devtools-mcp@latest"
+        ]
+      },
+      "sentry": {
+        "type": "remote",
+        "url": "https://mcp.sentry.dev/mcp"
+      },
+      "supabase": {
+        "type": "remote",
+        "url": "https://mcp.supabase.com/mcp?features=database,docs,debugging,development,functions,storage&read_only=true",
+        "headers": {
+          "Authorization": "Bearer {env:SUPABASE_ACCESS_TOKEN}"
+        }
+      },
+      "supabase-admin": {
+        "type": "remote",
+        "url": "https://mcp.supabase.com/mcp?features=database,docs,debugging,development,functions,storage",
+        "headers": {
+          "Authorization": "Bearer {env:SUPABASE_ACCESS_TOKEN}"
+        }
+      },
+      "cloudflare-api": {
+        "type": "remote",
+        "url": "https://mcp.cloudflare.com/mcp",
+        "timeout": 120000,
+        "oauth": false,
+        "headers": {
+          "Authorization": "Bearer {env:CLOUDFLARE_API_TOKEN}"
+        }
+      },
+      "grep": {
+        "type": "remote",
+        "url": "https://mcp.grep.app"
+      },
+      "github": {
+        "type": "local",
+        "command": [
+          "F:\\CD\\Opencode\\.opencode\\github-mcp-server\\github-mcp-server.exe",
+          "stdio",
+          "--toolsets",
+          "all"
+        ],
+        "env": {
+          "GITHUB_PERSONAL_ACCESS_TOKEN": "{env:GITHUB_PERSONAL_ACCESS_TOKEN}"
+        }
+      },
+      "vercel": {
+        "type": "remote",
+        "url": "https://mcp.vercel.com"
+      },
+      "vision-tool": {
+        "type": "local",
+        "command": [
+          "python",
+          "F:\\CD\\Opencode\\.opencode\\tools\\vision-tool\\vision_mcp_server.py"
+        ],
+        "timeout": 60000,
+        "env": {
+          "GEMINI_API_KEY": "{env:GEMINI_API_KEY}"
+        }
+      },
+      "ddddocr": {
+        "type": "local",
+        "command": [
+          "F:\\CD\\Opencode\\.opencode\\browser_use\\.venv\\Scripts\\python.exe",
+          "F:\\CD\\Opencode\\.opencode\\tools\\ddddocr-mcp-server.py"
+        ],
+        "timeout": 60000,
+        "env": {
+          "PYTHONIOENCODING": "utf-8"
+        }
+      },
+      "trailcode": {
+        "type": "local",
+        "command": [
+          "npx",
+          "-y",
+          "@nanonets/graft@0.15.0",
+          "mcp"
+        ],
+        "env": {
+          "DO_NOT_TRACK": "1"
+        }
+      },
+      "n8n": {
+        "type": "remote",
+        "url": "https://neodevstudio-n8n.hf.space/mcp-server/http",
+        "timeout": 120000,
+        "headers": {
+          "Authorization": "Bearer {env:N8N_API_KEY}"
+        }
       }
     }
   },
-  "plugin": [
+  "plugins": [
     "superpowers@git+https://github.com/obra/superpowers.git#522986dabe61efd8bee711a6ffe30df679cf6195",
     "envsitter-guard@0.1.1",
-    "@dietrichgebert/ponytail@5.4.0"
+    "@dietrichgebert/ponytail@5.4.0",
+    {
+      "package": "./.opencode/plugins/opencode-eyesight",
+      "options": {
+        "model": "google/gemini-3.5-flash"
+      }
+    },
+    {
+      "package": "./.opencode/plugins/opencode-notify"
+    }
   ],
   "tool_output": {
     "max_lines": 200,
@@ -990,9 +1863,12 @@
   },
   "compaction": {
     "auto": true,
-    "prune": true,
-    "tail_turns": 3,
-    "preserve_recent_tokens": 8000,
-    "reserved": 40000
+    "keep": {
+      "tokens": 8000
+    },
+    "buffer": 40000
+  },
+  "experimental": {
+    "todo": true
   }
 }
