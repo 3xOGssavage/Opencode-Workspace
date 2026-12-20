@@ -1,287 +1,271 @@
 #Requires -Version 5.1
-# SANDBOX RULE (OWASP LLM03): every case runs with --dir <temp sandbox> AND
-# Start-Process -WorkingDirectory <same temp> AND absolute temp redirect paths.
-# Never run eval prompts with the repo as cwd — TODO/worktree prompts create real files.
-<#
-.SYNOPSIS
-  Runs all eval cases in evals/cases/*.yaml, captures opencode output for each,
-  grades against deterministic checks, writes results to evals/latest-summary.json.
-
-.DESCRIPTION
-  Smoke-test eval harness. NOT a full eval suite - v1 is regression-detection
-  only. One case per top-5 skill (5 cases total). Deterministic checks only;
-  LLM-judge is v2.
-
-  Each case YAML has:
-    skill: "skill-name"
-    description: "what this tests"
-    prompt: "the prompt to send to opencode"
-    expected_outputs: [list of substrings that MUST appear in output]
-    forbidden_outputs: [list of substrings that MUST NOT appear]
-    timeout_seconds: 300
-
-  For each case:
-    1. Invoke: opencode run --pure "<prompt>" 2>&1
-    2. Capture stdout
-    3. Check expected_outputs all present
-    4. Check forbidden_outputs all absent
-    5. Record pass/fail + timing
-
-  Exit code: 0 if all pass, 1 if any fail.
-
-.PARAMETER CaseDir
-  Directory containing case YAML files (default: evals/cases).
-
-.PARAMETER OutputFile
-  Where to write results JSON (default: evals/latest-summary.json).
-
-.PARAMETER Case
-  Run a single case by skill name (default: all cases).
-
-.PARAMETER Timeout
-  Per-case timeout in seconds (default: from YAML, fallback 300).
-
-.EXAMPLE
-  pwsh -File evals\run.ps1
-  pwsh -File evals\run.ps1 -Case brainstorming
-  pwsh -File evals\run.ps1 -Timeout 60
-#>
 [CmdletBinding()]
 param(
-    [string]$CaseDir = "evals\cases",
-    [string]$OutputFile = "evals\latest-summary.json",
+    [string]$CaseDir = (Join-Path $PSScriptRoot 'cases'),
+    [string]$OutputFile,
     [string]$Case,
-    [int]$Timeout = 300
+    [ValidateRange(1, 3600)][int]$Timeout = 300,
+    [switch]$Fixture,
+    [string]$LabRoot,
+    [string]$OpenCodeExe,
+    [string]$Model,
+    [string]$Variant
 )
 
-$ErrorActionPreference = "Stop"
-$repoRoot = (Get-Item -Path $PSScriptRoot).Parent.FullName
-Set-Location $repoRoot
-
-# Per-run sandbox under system Temp (outside the repo so eval prompts can't touch it).
-# Each case gets its own subdir below; all are removed in the per-case finally block.
-$sandboxRoot = Join-Path ([System.IO.Path]::GetTempPath()) ("opencode-eval-" + (Get-Date -Format 'yyyyMMdd-HHmmss'))
-New-Item -ItemType Directory -Path $sandboxRoot -Force | Out-Null
-
-if (-not (Test-Path $CaseDir)) { throw "Case directory not found: $CaseDir" }
-
-# 1. Discover cases
-$caseFiles = Get-ChildItem -Path $CaseDir -Filter "*.yaml" -ErrorAction SilentlyContinue
-if ($Case) {
-    $caseFiles = $caseFiles | Where-Object { $_.BaseName -eq $Case }
-    if (-not $caseFiles) { throw "Case not found: $Case" }
-}
-if ($caseFiles.Count -eq 0) {
-    Write-Host "No case files found in $CaseDir"
-    exit 0
-}
-
-# 2. Check opencode - pick the Application (binary), not Function/Alias shadows
-#    When run from a workspace with `opencode.json`, PowerShell may resolve `opencode`
-#    to a Function that wraps the binary. Use -All to see all matches and prefer
-#    Application type to get the real executable.
-$allOpencode = Get-Command opencode -All -ErrorAction SilentlyContinue
-$opencodeCmd = $allOpencode | Where-Object { $_.CommandType -eq "Application" } | Select-Object -First 1
-if (-not $opencodeCmd) {
-    $opencodeCmd = $allOpencode | Where-Object { $_.CommandType -eq "ExternalScript" } | Select-Object -First 1
-}
-if (-not $opencodeCmd) {
-    $opencodeCmd = Get-Command opencode -ErrorAction SilentlyContinue  # fallback
-}
-if (-not $opencodeCmd) {
-    Write-Warning "opencode not found - skipping live runs (dry mode)"
-    $dryMode = $true
-} else {
-    $dryMode = $false
-    $opencodePath = $opencodeCmd.Source
-    if (-not $opencodePath) { $opencodePath = $opencodeCmd.Path }
-    $isPwshWrapper = $opencodePath -like '*.ps1'
-    Write-Host "  opencode : $opencodePath (wrapper=$isPwshWrapper)"
-}
-
-Write-Host "=== eval harness ==="
-Write-Host "  Case dir  : $CaseDir"
-Write-Host "  Cases     : $($caseFiles.Count)"
-Write-Host "  Dry mode  : $dryMode"
-Write-Host "  Output    : $OutputFile"
-Write-Host ""
-
+$ErrorActionPreference = 'Stop'
+$started = [DateTimeOffset]::Now
+$repo = Split-Path -Parent $PSScriptRoot
+$utf8 = [Text.UTF8Encoding]::new($false, $true)
+$overrideTimeout = $PSBoundParameters.ContainsKey('Timeout')
 $results = @()
-$anyFail = $false
+$selectedCount = 0
+$complete = $false
+$receipt = $null
+$work = $null
+$problem = $null
+$exitCode = 2
 
-foreach ($caseFile in $caseFiles) {
-    $caseName = $caseFile.BaseName
-    $caseSandbox = Join-Path $sandboxRoot $caseName
-    New-Item -ItemType Directory -Path $caseSandbox -Force | Out-Null
-    Write-Host "--- $caseName ---"
-    $caseContent = Get-Content $caseFile.FullName -Raw
+function Test-InPath([string]$Path, [string]$Parent) {
+    if (-not $Parent) { return $false }
+    $prefix = $Parent.TrimEnd('\') + '\'
+    return ($Path -ieq $Parent.TrimEnd('\')) -or $Path.StartsWith($prefix, [StringComparison]::OrdinalIgnoreCase)
+}
 
-    # Simple YAML extraction (this file's cases are flat-key: value)
-    $skill = $null
-    $prompt = $null
-    foreach ($line in ($caseContent -split "`n")) {
-        if (-not $skill -and $line -match '^skill:\s*"?([^"\n]+?)"?\s*$') {
-            $skill = $Matches[1].Trim()
-        } elseif (-not $prompt -and $line -match '^prompt:\s*"?(.+?)"?\s*$') {
-            $prompt = $Matches[1].Trim()
+function Get-LocalItem([string]$Path, [bool]$Directory) {
+    $item = Get-Item -LiteralPath $Path -Force
+    if ($item.FullName -notmatch '^[A-Za-z]:\\' -or $item.PSIsContainer -ne $Directory -or
+        [IO.DriveInfo]::new([IO.Path]::GetPathRoot($item.FullName)).DriveType -ne [IO.DriveType]::Fixed) {
+        throw 'A regular file or folder on a fixed local drive is required.'
+    }
+    for ($entry = $item; $entry; $entry = $(if ($entry.PSIsContainer) { $entry.Parent } else { $entry.Directory })) {
+        if ($entry.Attributes -band [IO.FileAttributes]::ReparsePoint) { throw 'Redirected paths are not supported for evals.' }
+    }
+    return $item
+}
+
+function Read-Scalar([string]$Raw) {
+    $value = $Raw.Trim()
+    if ($value -cmatch '^"(?:[^"\\]|\\.)*"$') {
+        $value = (ConvertFrom-Json -InputObject ('{"value":' + $value + '}')).value
+    } elseif ($value -cmatch "^'(?:[^']|'')*'$") {
+        $value = $value.Substring(1, $value.Length - 2).Replace("''", "'")
+    } elseif ($value -notmatch '^[A-Za-z0-9][^\[\]{}#"'']*$' -or $value -match ':\s') {
+        throw 'Unsupported scalar in the eval case.'
+    }
+    if ([string]::IsNullOrWhiteSpace($value)) { throw 'Eval case values must not be blank.' }
+    return $value
+}
+
+function Read-Case([IO.FileInfo]$File) {
+    if ($File.BaseName -notmatch '^[a-z0-9][a-z0-9_-]{0,79}$' -or $File.Length -gt 65536) {
+        throw 'Invalid eval case name or size.'
+    }
+    $null = Get-LocalItem $File.FullName $false
+    $fields = @{}
+    $lists = @('expected_outputs', 'forbidden_outputs')
+    $section = ''
+    foreach ($line in [IO.File]::ReadAllLines($File.FullName, $utf8)) {
+        if ($line -match '^\s*(?:#.*)?$') { continue }
+        if ($line -cmatch '^(skill|prompt|description|timeout_seconds|expected_outputs|forbidden_outputs):[ \t]*(.*)$') {
+            $section = $Matches[1]
+            $raw = $Matches[2].Trim()
+            if ($fields.ContainsKey($section)) { throw 'Duplicate key in the eval case.' }
+            if ($section -in $lists) {
+                if ($raw -and $raw -ne '[]') { throw 'Use an indented list in the eval case.' }
+                $fields[$section] = @()
+                if ($raw -eq '[]') { $section = '' }
+            } elseif ($section -eq 'description' -and $raw -in @('>', '|')) {
+                $fields[$section] = ''
+            } else {
+                $fields[$section] = Read-Scalar $raw
+                $section = ''
+            }
+        } elseif ($section -eq 'description' -and $line -match '^ +\S') {
+            continue
+        } elseif ($section -in $lists -and $line -match '^ +- +(.+)$') {
+            $fields[$section] += Read-Scalar $Matches[1]
+        } else { throw 'Unsupported structure in the eval case.' }
+    }
+    if (-not $fields.skill -or $fields.skill -notmatch '^[a-z0-9_-]{1,80}$' -or -not $fields.prompt -or
+        -not $fields.ContainsKey('expected_outputs') -or $fields.expected_outputs.Count -eq 0) {
+        throw 'An eval case requires a skill, prompt, and at least one expected output.'
+    }
+    $limit = $Timeout
+    if ($fields.ContainsKey('timeout_seconds')) {
+        $seconds = 0
+        if ($fields.timeout_seconds -notmatch '^[0-9]+$' -or -not [int]::TryParse($fields.timeout_seconds, [ref]$seconds) -or
+            $seconds -lt 1 -or $seconds -gt 3600) { throw 'Invalid timeout in the eval case.' }
+        if (-not $overrideTimeout) { $limit = $seconds }
+    }
+    return [pscustomobject]@{ Name = $File.BaseName; Skill = $fields.skill; Prompt = $fields.prompt; Timeout = $limit;
+        Expected = $fields.expected_outputs; Forbidden = $fields.forbidden_outputs }
+}
+
+function Get-Answer([string]$Output) {
+    $session = $null
+    $message = $null
+    $finish = $null
+    $parts = [Collections.Specialized.OrderedDictionary]::new([StringComparer]::Ordinal)
+    foreach ($line in ($Output -split '\r?\n')) {
+        if ([string]::IsNullOrWhiteSpace($line)) { continue }
+        try { $event = ConvertFrom-Json -InputObject $line } catch { throw 'invalid_event_stream' }
+        if (-not $line.TrimStart().StartsWith('{') -or $event.type -isnot [string] -or
+            [string]::IsNullOrWhiteSpace($event.type) -or $event.sessionID -isnot [string] -or
+            [string]::IsNullOrWhiteSpace($event.sessionID)) { throw 'invalid_event_stream' }
+        if (-not $session) { $session = $event.sessionID }
+        if ($event.sessionID -cne $session) { continue }
+        if ($event.type -ceq 'error') { throw 'session_error' }
+        if ($event.type -cnotin @('step_start', 'text', 'step_finish')) { continue }
+        $part = $event.part
+        if ($part.sessionID -and $part.sessionID -cne $session) { continue }
+        if ($part.sessionID -cne $session -or $part.messageID -isnot [string] -or
+            [string]::IsNullOrWhiteSpace($part.messageID) -or $part.type -cne ($event.type -replace '_', '-')) {
+            throw 'invalid_event_stream'
+        }
+        if ($event.type -ceq 'step_start') {
+            $message = $part.messageID
+            $parts.Clear()
+            $finish = $null
+            continue
+        }
+        if ($part.messageID -cne $message -or $finish) { throw 'incomplete_response' }
+        if ($event.type -ceq 'step_finish') {
+            if ($part.reason -isnot [string] -or -not $part.reason) { throw 'invalid_event_stream' }
+            $finish = $part.reason
+        } else {
+            if ($part.id -isnot [string] -or -not $part.id -or $part.text -isnot [string] -or
+                ($part.time.end -isnot [int] -and $part.time.end -isnot [long]) -or $part.time.end -lt 0) {
+                throw 'invalid_event_stream'
+            }
+            $parts[$part.id] = $part.text
         }
     }
+    if ($finish -cne 'stop') { throw 'incomplete_response' }
+    $answer = $parts.Values -join "`n"
+    if ([string]::IsNullOrWhiteSpace($answer)) { throw 'empty_answer' }
+    return $answer
+}
 
-    # Extract expected_outputs list (very simple - assumes format "- 'string'" or "- string")
-    $expectedOutputs = @()
-    $expectedSection = $false
-    foreach ($line in ($caseContent -split "`n")) {
-        if ($line -match '^expected_outputs:') { $expectedSection = $true; continue }
-        if ($expectedSection -and $line -match '^\s*-\s*(.+)$') {
-            # Strip surrounding quotes AND trailing whitespace/CR
-            $val = $Matches[1].Trim() -replace '^["'']|["'']$', ''
-            $expectedOutputs += $val
-        } elseif ($expectedSection -and $line -match '^[a-z_]+:') {
-            $expectedSection = $false
+try {
+    $stage = 'output_path'
+    $parent = Get-LocalItem (Join-Path $env:LOCALAPPDATA 'Temp\opencode') $true
+    $work = Join-Path $parent.FullName ('eval-' + [Guid]::NewGuid().ToString('N'))
+    $null = [IO.Directory]::CreateDirectory($work)
+    $destination = if ($OutputFile) { [IO.Path]::GetFullPath($OutputFile) } else { Join-Path $work 'summary.json' }
+    $null = Get-LocalItem (Split-Path -Parent $destination) $true
+    if ((Test-InPath $destination $repo) -or $destination -notmatch '^[A-Za-z]:\\[^:]+\.json$' -or
+        (Test-Path -LiteralPath $destination)) { throw 'Use a new JSON receipt path outside the workspace.' }
+    $receipt = $destination
+
+    $stage = 'invalid_case'
+    $dir = Get-LocalItem $CaseDir $true
+    $files = @(Get-ChildItem -LiteralPath $dir.FullName -File -Filter '*.yaml' | Where-Object { -not $Case -or $_.BaseName -eq $Case } | Sort-Object Name)
+    $selectedCount = $files.Count
+    if ($selectedCount -eq 0) { $stage = 'no_cases'; throw 'No eval cases were selected.' }
+    $cases = @(foreach ($file in $files) { Read-Case $file })
+
+    $stage = 'route_required'
+    $environment = [Collections.Generic.Dictionary[string,string]]::new([StringComparer]::OrdinalIgnoreCase)
+    foreach ($key in @('SystemRoot', 'SystemDrive', 'WINDIR', 'COMSPEC')) {
+        $value = [Environment]::GetEnvironmentVariable($key)
+        if ($value) { $environment[$key] = $value }
+    }
+    $environment['PATH'] = "$PSHOME;$env:SystemRoot\System32;$env:SystemRoot"
+    $environment['TEMP'] = $work
+    $environment['TMP'] = $work
+    if ($Fixture) {
+        if ($LabRoot -or $OpenCodeExe -or $Model -or $Variant -or -not $PSBoundParameters.ContainsKey('CaseDir')) {
+            throw 'Fixture mode needs an explicit fixture case folder and no live route options.'
         }
-    }
-
-    $forbiddenOutputs = @()
-    $forbiddenSection = $false
-    foreach ($line in ($caseContent -split "`n")) {
-        if ($line -match '^forbidden_outputs:') { $forbiddenSection = $true; continue }
-        if ($forbiddenSection -and $line -match '^\s*-\s*(.+)$') {
-            $val = $Matches[1].Trim() -replace '^["'']|["'']$', ''
-            $forbiddenOutputs += $val
-        } elseif ($forbiddenSection -and $line -match '^[a-z_]+:') {
-            $forbiddenSection = $false
+        $executable = Join-Path $PSHOME 'powershell.exe'
+        $argumentList = @('-NoProfile', '-NonInteractive', '-File', (Join-Path $PSScriptRoot 'tests\fake-opencode.ps1'))
+    } else {
+        if (-not $LabRoot -or -not $OpenCodeExe -or $Model -notmatch '^[a-z0-9][a-z0-9_.-]*/[a-z0-9][a-z0-9_./:@+-]*$' -or
+            ($Variant -and $Variant -notmatch '^[a-z0-9][a-z0-9_-]*$')) {
+            throw 'A live run requires an isolated lab, an explicit OpenCode executable, and provider/model.'
         }
-    }
-
-    if (-not $skill -or -not $prompt) {
-        Write-Warning "  skipping: missing skill or prompt in YAML"
-        continue
-    }
-
-    Write-Host "  skill    : $skill"
-    Write-Host "  prompt   : $($prompt.Substring(0, [Math]::Min(60, $prompt.Length)))..."
-
-    if ($dryMode) {
-        Write-Host "  result   : SKIPPED (dry mode - opencode not available)"
-        $results += @{
-            skill = $skill
-            case = $caseName
-            deterministic_passed = 0
-            deterministic_failed = 0
-            llm_judge_score = $null
-            status = "skipped"
-            timestamp = (Get-Date -Format "o")
+        $stage = 'invalid_lab'
+        $lab = (Get-LocalItem $LabRoot $true).FullName
+        foreach ($protected in @($repo, $env:USERPROFILE)) {
+            if ((Test-InPath $lab $protected) -or (Test-InPath $protected $lab)) { throw 'The lab overlaps a live directory.' }
         }
-        Write-Host ""
-        continue
+        $executable = (Get-LocalItem $OpenCodeExe $false).FullName
+        if ([IO.Path]::GetFileName($executable) -ine 'opencode.exe') { throw 'Use the direct OpenCode executable.' }
+        foreach ($key in @('HOME', 'USERPROFILE', 'APPDATA', 'LOCALAPPDATA', 'OPENCODE_TEST_HOME')) { $environment[$key] = $lab }
+        foreach ($part in @('config', 'data', 'cache', 'state')) {
+            $path = Join-Path $lab $part
+            if (Test-Path -LiteralPath $path) { $null = Get-LocalItem $path $true }
+            $environment['XDG_' + $part.ToUpperInvariant() + '_HOME'] = $path
+        }
+        $environment['OPENCODE_DISABLE_PROJECT_CONFIG'] = '1'
+        $environment['OPENCODE_DISABLE_AUTOUPDATE'] = '1'
+        $environment['OPENCODE_CONFIG_CONTENT'] = '{"share":"disabled"}'
+        $environment['OPENCODE_PERMISSION'] = '{"*":"deny","skill":"allow"}'
+        $argumentList = @('run', '--pure', '--format', 'json', '--model', $Model)
+        if ($Variant) { $argumentList += @('--variant', $Variant) }
     }
 
-    # 3. Run opencode inside the per-case temp sandbox (double-pinned: --dir + -WorkingDirectory)
-    $output = ""
-    $exitCode = 0
-    $sw = [System.Diagnostics.Stopwatch]::StartNew()
-    $tmpOut = Join-Path $caseSandbox ".tmp.stdout"
-    $tmpErr = Join-Path $caseSandbox ".tmp.stderr"
+    $stage = 'runner_error'
+    if (-not ('Neocoder.Evals.BoundedProcess' -as [type])) { Add-Type -Path (Join-Path $PSScriptRoot 'BoundedProcess.cs') }
+    foreach ($item in $cases) {
+        $caseWork = Join-Path $work $item.Name
+        $null = [IO.Directory]::CreateDirectory($caseWork)
+        $argsForCase = $argumentList
+        if (-not $Fixture) { $argsForCase += @('--dir', $caseWork) }
+        $child = [Neocoder.Evals.BoundedProcess]::Run($executable, $argsForCase, $caseWork, $environment, $item.Prompt, $item.Timeout)
+        $pass = 0
+        $fail = 0
+        $reason = $child.Failure
+        if (-not $reason -and $child.ExitCode -ne 0) { $reason = 'process_exit' }
+        if (-not $reason) {
+            try { $answer = Get-Answer $child.Output }
+            catch {
+                $reason = $_.Exception.Message
+                if ($reason -cnotin @('invalid_event_stream', 'session_error', 'incomplete_response', 'empty_answer')) { throw }
+            }
+            if (-not $reason) {
+                foreach ($term in $item.Expected) {
+                    if ($answer.IndexOf($term, [StringComparison]::OrdinalIgnoreCase) -ge 0) { $pass++ } else { $fail++ }
+                }
+                foreach ($term in $item.Forbidden) {
+                    if ($answer.IndexOf($term, [StringComparison]::OrdinalIgnoreCase) -lt 0) { $pass++ } else { $fail++ }
+                }
+                if ($fail) { $reason = 'assertion_mismatch' }
+            }
+        }
+        $status = if ($reason) { 'failed' } else { 'passed' }
+        $results += [ordered]@{
+            case = $item.Name; skill = $item.Skill; deterministic_passed = $pass; deterministic_failed = $fail
+            llm_judge_score = $null; exit_code = $(if ($child.Failure) { $null } else { $child.ExitCode })
+            elapsed_ms = $child.ElapsedMilliseconds; timeout_seconds = $item.Timeout; status = $status
+            failure_reason = $reason; timestamp = [DateTimeOffset]::Now.ToString('o')
+        }
+        Write-Host "$($item.Name): $status $reason"
+    }
+    $complete = $results.Count -eq $selectedCount -and $selectedCount -gt 0
+    if ($complete) { $exitCode = if (@($results | Where-Object status -eq 'failed').Count) { 1 } else { 0 } }
+} catch {
+    $problem = $stage
+    Write-Host "Eval could not complete: $problem. See evals/README.md for inputs and exit codes."
+}
+
+if ($receipt) {
+    $summary = [ordered]@{
+        run_timestamp = $started.ToString('o'); mode = $(if ($Fixture) { 'fixture' } else { 'live' })
+        requested_model = $Model; requested_variant = $Variant; complete = $complete; error = $problem
+        selected_cases = $selectedCount; total_cases = $results.Count
+        passed = @($results | Where-Object status -eq 'passed').Count
+        failed = @($results | Where-Object status -eq 'failed').Count
+        skipped = 0; results = $results; work_dir = $work
+    }
     try {
-        $argsList = @("run", "--pure", "--print-logs", "--log-level", "WARN", "--dir", $caseSandbox, $prompt)
-        if ($isPwshWrapper) {
-            # opencode is a .ps1 wrapper; invoke via powershell -File <script> <args>.
-            $fullArgs = @("-NoProfile", "-File", $opencodePath) + $argsList
-            $proc = Start-Process -FilePath "powershell.exe" `
-                -ArgumentList $fullArgs `
-                -NoNewWindow -Wait -PassThru `
-                -WorkingDirectory $caseSandbox `
-                -RedirectStandardOutput $tmpOut `
-                -RedirectStandardError $tmpErr
-            $exitCode = $proc.ExitCode
-        } else {
-            $proc = Start-Process -FilePath $opencodePath `
-                -ArgumentList $argsList `
-                -NoNewWindow -Wait -PassThru `
-                -WorkingDirectory $caseSandbox `
-                -RedirectStandardOutput $tmpOut `
-                -RedirectStandardError $tmpErr
-            $exitCode = $proc.ExitCode
-        }
-        # Merge stdout + stderr (opencode with --print-logs writes model output
-        # to stderr, not stdout). Check both for expected/forbidden patterns.
-        $stdoutContent = Get-Content $tmpOut -Raw -ErrorAction SilentlyContinue
-        $stderrContent = Get-Content $tmpErr -Raw -ErrorAction SilentlyContinue
-        $output = ($stdoutContent + "`n" + $stderrContent)
+        $bytes = $utf8.GetBytes(($summary | ConvertTo-Json -Depth 6))
+        $stream = [IO.File]::Open($receipt, 'CreateNew', 'Write', 'None')
+        try { $stream.Write($bytes, 0, $bytes.Length); $stream.Flush($true) } finally { $stream.Dispose() }
+        Write-Host "$($summary.passed) passed, $($summary.failed) failed. Receipt: $receipt"
     } catch {
-        $output = "ERROR: $($_.Exception.Message)"
-        $exitCode = 1
-    } finally {
-        Remove-Item -LiteralPath $caseSandbox -Recurse -Force -ErrorAction SilentlyContinue
-    }
-    $sw.Stop()
-    $elapsedMs = [int]$sw.ElapsedMilliseconds
-
-    # 4. Grade - deterministic checks
-    $detPassed = 0
-    $detFailed = 0
-    $failures = @()
-
-    foreach ($expected in $expectedOutputs) {
-        if ($output -match [regex]::Escape($expected)) {
-            $detPassed++
-        } else {
-            $detFailed++
-            $failures += "missing expected: $expected"
-        }
-    }
-    foreach ($forbidden in $forbiddenOutputs) {
-        if ($output -match [regex]::Escape($forbidden)) {
-            $detFailed++
-            $failures += "found forbidden: $forbidden"
-        } else {
-            $detPassed++
-        }
-    }
-
-    $status = if ($detFailed -eq 0 -and $exitCode -eq 0) { "passed" } else { "failed" }
-    if ($status -eq "failed") { $anyFail = $true }
-
-    Write-Host "  passed   : $detPassed"
-    Write-Host "  failed   : $detFailed"
-    Write-Host "  exit     : $exitCode"
-    Write-Host "  elapsed  : ${elapsedMs}ms"
-    Write-Host "  status   : $status"
-    if ($failures.Count -gt 0) {
-        Write-Host "  failures :"
-        foreach ($f in $failures) { Write-Host "    - $f" }
-    }
-    Write-Host ""
-
-    $results += @{
-        skill = $skill
-        case = $caseName
-        deterministic_passed = $detPassed
-        deterministic_failed = $detFailed
-        llm_judge_score = $null
-        exit_code = $exitCode
-        elapsed_ms = $elapsedMs
-        status = $status
-        timestamp = (Get-Date -Format "o")
+        Write-Host 'Could not write a new eval receipt.'
+        exit 2
     }
 }
-
-# 5. Write summary
-$summary = @{
-    run_timestamp = (Get-Date -Format "o")
-    total_cases = $results.Count
-    passed = ($results | Where-Object { $_.status -eq "passed" }).Count
-    failed = ($results | Where-Object { $_.status -eq "failed" }).Count
-    skipped = ($results | Where-Object { $_.status -eq "skipped" }).Count
-    results = $results
-}
-$summary | ConvertTo-Json -Depth 5 | Set-Content -LiteralPath $OutputFile -Encoding UTF8
-Write-Host "Wrote: $OutputFile"
-Write-Host ""
-Write-Host "=== summary ==="
-Write-Host "  total : $($summary.total_cases)"
-Write-Host "  passed: $($summary.passed)"
-Write-Host "  failed: $($summary.failed)"
-Write-Host "  skipped: $($summary.skipped)"
-
-if ($anyFail) { exit 1 } else { exit 0 }
+exit $exitCode

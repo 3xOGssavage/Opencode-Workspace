@@ -80,24 +80,24 @@ These remain in `auth.json` for active project use. The `opencode-zen` provider 
 
 ## MCP servers (15, auto-start)
 
-| MCP                   | Type                | Purpose                                                                                                                                                                                                                                                                     |
-| --------------------- | ------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `context7`            | local               | Up-to-date library/framework docs                                                                                                                                                                                                                                           |
-| `playwright`          | local               | Browser automation, E2E testing                                                                                                                                                                                                                                             |
-| `chrome-devtools`     | local               | Live DevTools, network, performance traces                                                                                                                                                                                                                                  |
-| `memory`              | local               | Persistent knowledge graph (`.opencode/memory.jsonl` — survives restarts; launched via wrapper `.opencode/memory-mcp-wrapper.bat` which sets `MEMORY_FILE_PATH` from system env if not already set)                                                                         |
-| `tavily`              | local               | Web search, crawl, deep research — vendored smart-router (`.opencode/tools/tavily-rotator/launcher.mjs`): 1 key → official `tavily-mcp`, ≥2 keys (`TAVILY_API_KEY_1..N`) → multi-key rotator with auto-failover on 401/429/432, `/usage` health tool, default depth `advanced` |
-| `filesystem`          | local               | Read/write outside workspace (scoped to `F:\CD`)                                                                                                                                                                                                                            |
-| `supabase`            | remote (Bearer PAT) | **READ-ONLY** by default — `?read_only=true (broad scope; pass project_id per call)`. Use for safe queries, table reads, schema inspection.                                                                                                                                                         |
-| `supabase-admin`      | remote (Bearer PAT) | **FULL WRITE ACCESS** — explicit, opt-in, broad scope. Use for migrations, DDL, RLS changes. Agent MUST ask user before calling any mutating tool (see MasterPlan Decision #34 + docs/AGENT-POLICY.md).                                                                                  |
-| `cloudflare-api`      | remote (Bearer PAT) | Cloudflare account API: Workers, Pages, R2, DNS, zones, cache purge. Workspace entry overrides global; Bearer `{env:CLOUDFLARE_API_TOKEN}`, 120s timeout. |
-| `sentry`              | remote (OAuth)      | Production error monitoring                                                                                                                                                                                                                                                 |
-| `grep`                | remote              | Search 1M public GitHub repos                                                                                                                                                                                                                                               |
-| `github`              | local (binary)      | GitHub API: issues, PRs, repos, actions, code security                                                                                                                                                                                                                      |
-| `vercel`              | remote (OAuth)      | Deploy projects, logs, domains, env vars, agent runs                                                                                                                                                                                                                        |
-| `vision-tool`         | local (vendored)    | Vision analysis via Gemini 3.5-flash-lite (500 RPD free tier). AppData config sets `DEFAULT_MODEL`. See `docs/architecture/VISION-TOOL-MCP-DOCUMENTATION.md`. Pairs with `opencode-auto-vision` + `opencode-eyesight` plugins.                                              |
-| `trailcode`           | local               | Trail-Code (renamed from graft) code-graph queries over prebuilt per-repo graphs — 6 tools: check_freshness, file_api, find_all, find_code, repo_map, trace_calls. Pinned @nanonets/graft@0.15.0. Telemetry disabled (DO_NOT_TRACK=1). |
-| `ddddocr`             | local (vendored)    | Legacy image/slider captcha reader (browser-use captcha ladder).                                                                                                                                                                                                            |
+| MCP               | Type                | Purpose                                                                                                                                                                                                                                                                        |
+| ----------------- | ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `context7`        | local               | Up-to-date library/framework docs                                                                                                                                                                                                                                              |
+| `playwright`      | local               | Browser automation, E2E testing                                                                                                                                                                                                                                                |
+| `chrome-devtools` | local               | Live DevTools, network, performance traces                                                                                                                                                                                                                                     |
+| `memory`          | local               | Persistent knowledge graph (`.opencode/memory.jsonl` — survives restarts; launched via wrapper `.opencode/memory-mcp-wrapper.bat` which sets `MEMORY_FILE_PATH` from system env if not already set)                                                                            |
+| `tavily`          | local               | Web search, crawl, deep research — vendored smart-router (`.opencode/tools/tavily-rotator/launcher.mjs`): 1 key → official `tavily-mcp`, ≥2 keys (`TAVILY_API_KEY_1..N`) → multi-key rotator with auto-failover on 401/429/432, `/usage` health tool, default depth `advanced` |
+| `filesystem`      | local               | Read/write outside workspace (scoped to `F:\CD`)                                                                                                                                                                                                                               |
+| `supabase`        | remote (Bearer PAT) | **READ-ONLY** by default — `?read_only=true (broad scope; pass project_id per call)`. Use for safe queries, table reads, schema inspection.                                                                                                                                    |
+| `supabase-admin`  | remote (Bearer PAT) | **FULL WRITE ACCESS** — explicit, opt-in, broad scope. Use for migrations, DDL, RLS changes. Agent MUST ask user before calling any mutating tool (see MasterPlan Decision #34 + docs/AGENT-POLICY.md).                                                                        |
+| `cloudflare-api`  | remote (Bearer PAT) | Cloudflare account API: Workers, Pages, R2, DNS, zones, cache purge. Workspace entry overrides global; Bearer `{env:CLOUDFLARE_API_TOKEN}`, 120s timeout.                                                                                                                      |
+| `sentry`          | remote (OAuth)      | Production error monitoring                                                                                                                                                                                                                                                    |
+| `grep`            | remote              | Search 1M public GitHub repos                                                                                                                                                                                                                                                  |
+| `github`          | local (binary)      | GitHub API: issues, PRs, repos, actions, code security                                                                                                                                                                                                                         |
+| `vercel`          | remote (OAuth)      | Deploy projects, logs, domains, env vars, agent runs                                                                                                                                                                                                                           |
+| `vision-tool`     | local (vendored)    | Vision analysis via Gemini 3.5-flash-lite (500 RPD free tier). AppData config sets `DEFAULT_MODEL`. See `docs/architecture/VISION-TOOL-MCP-DOCUMENTATION.md`. Pairs with `opencode-auto-vision` + `opencode-eyesight` plugins.                                                 |
+| `trailcode`       | local               | Trail-Code (renamed from graft) code-graph queries over prebuilt per-repo graphs — 6 tools: check_freshness, file_api, find_all, find_code, repo_map, trace_calls. Pinned @nanonets/graft@0.15.0. Telemetry disabled (DO_NOT_TRACK=1).                                         |
+| `ddddocr`         | local (vendored)    | Legacy image/slider captcha reader (browser-use captcha ladder).                                                                                                                                                                                                               |
 
 OAuth MCPs need `opencode mcp auth <name>` before first use.
 
@@ -263,42 +263,42 @@ Practical implications:
 
 ## Decision framework
 
-| Situation                                                  | Action                                                           |
-| ---------------------------------------------------------- | ---------------------------------------------------------------- |
-| Task touches 1 file, obvious change                        | `build` directly                                                 |
-| Task touches 2+ files or ambiguous                         | `plan` first, then `architect` if structural                     |
-| Bug report or unexpected behavior                          | `debugging-and-error-recovery` skill, then `fixer` agent         |
-| Need to understand existing code                           | Dispatch `explorer` agent                                        |
-| Need deep reasoning on architecture                        | Dispatch `oracle` agent                                          |
-| Need multi-perspective review                              | Dispatch `council` agent                                         |
-| Need to coordinate multi-agent task                        | Tab to `orchestrator` agent (primary), dispatch parallel tasks   |
-| Need UI/frontend design work                               | Dispatch `designer` agent                                        |
-| Need to monitor background tasks                           | Dispatch `observer` agent                                        |
-| Need to look up library docs                               | `context7` MCP or `librarian` agent                              |
-| Need current web info                                      | `tavily` MCP (search) or `fetch` MCP (single URL)                |
-| Need to review code before merge                           | `reviewer` or `code-reviewer`                                    |
-| Need to run tests                                          | `tester` agent or `/test` command                                |
-| Need test strategy or coverage analysis                    | `test-engineer` agent                                            |
-| Need to check security issues                              | `security-auditor` agent                                         |
-| Need to audit web performance                              | `web-perf-auditor` agent                                         |
-| Need to research tools/approaches                          | `last30days` skill                                               |
-| Need code-graph queries (find code, trace calls, repo map) | `trailcode` MCP (find_code, trace_calls, repo_map) |
-| Need to read YouTube/RSS/V2EX/Bilibili                     | `agent-reach` skill                                              |
-| Need a legacy image/slider captcha read                    | `ddddocr` MCP (browser-use captcha ladder)                       |
-| Need a bulk site crawl                                     | `crwl` (crawl4ai CLI)                                            |
-| Need a stealth fetch of a blocked page                     | `obscura fetch <url>` (respects robots.txt)                      |
-| Need to interact with SaaS apps                            | no configured path - add per-project via `opencode mcp add`      |
-| Need database queries / schema management                  | `supabase` MCP                                                   |
-| Need to debug production errors                            | `sentry` MCP                                                     |
-| Need GitHub actions (PRs, issues, files)                   | `github` MCP                                                     |
-| Need to search 1M GitHub repos for code                    | `grep` MCP                                                       |
-| Need to build GitHub Actions workflows                     | `agentic-workflows` skill (gh-aw)                                |
-| Need GitHub stack workflow patterns                        | `gh-stack` skill                                                 |
-| Need Vercel project management                             | `vercel` MCP (deploy, logs, domains, env vars)                   |
-| Need to deploy to Vercel                                   | `vercel` MCP (deploy_to_vercel) + `deploy` skill                 |
-| Need GitHub stack workflow patterns                        | `gh-stack` skill                                                 |
-| Context getting heavy                                      | `/context` command (built-in)                                    |
-| Important decision made                                    | Save to `memory` MCP                                             |
+| Situation                                                  | Action                                                         |
+| ---------------------------------------------------------- | -------------------------------------------------------------- |
+| Task touches 1 file, obvious change                        | `build` directly                                               |
+| Task touches 2+ files or ambiguous                         | `plan` first, then `architect` if structural                   |
+| Bug report or unexpected behavior                          | `debugging-and-error-recovery` skill, then `fixer` agent       |
+| Need to understand existing code                           | Dispatch `explorer` agent                                      |
+| Need deep reasoning on architecture                        | Dispatch `oracle` agent                                        |
+| Need multi-perspective review                              | Dispatch `council` agent                                       |
+| Need to coordinate multi-agent task                        | Tab to `orchestrator` agent (primary), dispatch parallel tasks |
+| Need UI/frontend design work                               | Dispatch `designer` agent                                      |
+| Need to monitor background tasks                           | Dispatch `observer` agent                                      |
+| Need to look up library docs                               | `context7` MCP or `librarian` agent                            |
+| Need current web info                                      | `tavily` MCP (search) or `fetch` MCP (single URL)              |
+| Need to review code before merge                           | `reviewer` or `code-reviewer`                                  |
+| Need to run tests                                          | `tester` agent or `/test` command                              |
+| Need test strategy or coverage analysis                    | `test-engineer` agent                                          |
+| Need to check security issues                              | `security-auditor` agent                                       |
+| Need to audit web performance                              | `web-perf-auditor` agent                                       |
+| Need to research tools/approaches                          | `last30days` skill                                             |
+| Need code-graph queries (find code, trace calls, repo map) | `trailcode` MCP (find_code, trace_calls, repo_map)             |
+| Need to read YouTube/RSS/V2EX/Bilibili                     | `agent-reach` skill                                            |
+| Need a legacy image/slider captcha read                    | `ddddocr` MCP (browser-use captcha ladder)                     |
+| Need a bulk site crawl                                     | `crwl` (crawl4ai CLI)                                          |
+| Need a stealth fetch of a blocked page                     | `obscura fetch <url>` (respects robots.txt)                    |
+| Need to interact with SaaS apps                            | no configured path - add per-project via `opencode mcp add`    |
+| Need database queries / schema management                  | `supabase` MCP                                                 |
+| Need to debug production errors                            | `sentry` MCP                                                   |
+| Need GitHub actions (PRs, issues, files)                   | `github` MCP                                                   |
+| Need to search 1M GitHub repos for code                    | `grep` MCP                                                     |
+| Need to build GitHub Actions workflows                     | `agentic-workflows` skill (gh-aw)                              |
+| Need GitHub stack workflow patterns                        | `gh-stack` skill                                               |
+| Need Vercel project management                             | `vercel` MCP (deploy, logs, domains, env vars)                 |
+| Need to deploy to Vercel                                   | `vercel` MCP (deploy_to_vercel) + `deploy` skill               |
+| Need GitHub stack workflow patterns                        | `gh-stack` skill                                               |
+| Context getting heavy                                      | `/context` command (built-in)                                  |
+| Important decision made                                    | Save to `memory` MCP                                           |
 
 ## Quality standards — definition of done
 
@@ -317,29 +317,29 @@ If any step fails, fix it before declaring done. Never claim success without evi
 
 ## Auto-use rules (summary)
 
-| Tool                  | When to use                                           | How                          |
-| --------------------- | ----------------------------------------------------- | ---------------------------- |
-| `context7`            | Before writing code with any framework                | MCP tool                     |
-| `tavily`              | Need current info / research                          | MCP tool                     |
-| `playwright`          | Browser automation, UI testing                        | MCP tool                     |
-| `chrome-devtools`     | Debug web apps, inspect network/perf                  | MCP tool                     |
-| `memory`              | Important decision → save; session start → retrieve   | MCP tool                     |
-| `filesystem`          | Read/write files outside workspace                    | MCP tool                     |
-| `sentry`              | Debug production errors                               | MCP tool                     |
-| `supabase`            | Database queries, schema management                   | MCP tool                     |
-| `grep`                | Search 1M public GitHub repos for real code patterns  | MCP tool                     |
-| `github`              | GitHub actions: PRs, issues, files, branches, actions | MCP tool (local binary, PAT) |
-| `vercel`              | Deploy projects, logs, domains, env vars, agent runs  | MCP tool (remote, OAuth)     |
-| `vision-tool`         | Analyze pasted images via Gemini vision backend       | MCP tool (local, vendored)   |
-| `trailcode`           | Code-graph queries before exploring unfamiliar repos  | MCP tool                     |
-| `ddddocr`             | Legacy image/slider captchas (browser-use ladder)     | MCP tool                     |
-| LSP                   | Before code changes (types, defs, refs)               | Built-in `lsp` tool          |
-| Prettier              | Auto-formats TS/JS/CSS/HTML/JSON/MD/YAML              | Built-in formatter           |
-| Black / ruff / mypy   | Python formatting + linting                           | Pre-approved in `bash`       |
-| `/verify`             | Before declaring done                                 | Command                      |
-| `/commit`             | When user asks to commit                              | Command                      |
-| `/test`               | When user asks to test                                | Command                      |
-| `/context`            | Context heavy or degrading                            | Command                      |
+| Tool                | When to use                                           | How                          |
+| ------------------- | ----------------------------------------------------- | ---------------------------- |
+| `context7`          | Before writing code with any framework                | MCP tool                     |
+| `tavily`            | Need current info / research                          | MCP tool                     |
+| `playwright`        | Browser automation, UI testing                        | MCP tool                     |
+| `chrome-devtools`   | Debug web apps, inspect network/perf                  | MCP tool                     |
+| `memory`            | Important decision → save; session start → retrieve   | MCP tool                     |
+| `filesystem`        | Read/write files outside workspace                    | MCP tool                     |
+| `sentry`            | Debug production errors                               | MCP tool                     |
+| `supabase`          | Database queries, schema management                   | MCP tool                     |
+| `grep`              | Search 1M public GitHub repos for real code patterns  | MCP tool                     |
+| `github`            | GitHub actions: PRs, issues, files, branches, actions | MCP tool (local binary, PAT) |
+| `vercel`            | Deploy projects, logs, domains, env vars, agent runs  | MCP tool (remote, OAuth)     |
+| `vision-tool`       | Analyze pasted images via Gemini vision backend       | MCP tool (local, vendored)   |
+| `trailcode`         | Code-graph queries before exploring unfamiliar repos  | MCP tool                     |
+| `ddddocr`           | Legacy image/slider captchas (browser-use ladder)     | MCP tool                     |
+| LSP                 | Before code changes (types, defs, refs)               | Built-in `lsp` tool          |
+| Prettier            | Auto-formats TS/JS/CSS/HTML/JSON/MD/YAML              | Built-in formatter           |
+| Black / ruff / mypy | Python formatting + linting                           | Pre-approved in `bash`       |
+| `/verify`           | Before declaring done                                 | Command                      |
+| `/commit`           | When user asks to commit                              | Command                      |
+| `/test`             | When user asks to test                                | Command                      |
+| `/context`          | Context heavy or degrading                            | Command                      |
 
 ## Skill packs
 
@@ -363,7 +363,7 @@ the auto-trigger condition — do not duplicate skill inventories in this file.
 ## Workspace reference files
 
 - **skills-lock.json** - integrity hashes for 4 Vercel skills installed via `npx skills add` (deploy, logs, setup, vercel-cli). Validated on skill load.
-- **README.md** — see "Backup hardening v7" section for disaster scenarios, monthly Task Scheduler procedure, manual secrets setup, skills-snapshot refresh, and future hardening (git bundle, quarterly GitHub Export, BFG).
+- **[Local backup runbook](docs/operational-history/NEOCODER-LOCAL-BACKUPS.md)** — current schedule, verification, and recovery.
 
 ## Documentation index
 
@@ -401,7 +401,7 @@ Deep-reference docs are organized under `docs/`. Read on demand.
 ### Other reference files (root)
 
 - **skills-lock.json** — integrity hashes for 4 Vercel skills
-- **README.md** — backup hardening v7 + disaster recovery procedures
+- **README.md** — workspace setup and a link to the current local backup procedure
 
 ### Skill precedence rule
 
@@ -629,7 +629,7 @@ PowerShell 5.1 (`*.ps1`) accepts both LF and CRLF, so no explicit rule. Files at
 
 **Gitignored (not tracked, but locally relevant):**
 
-- `.opencode/memory.jsonl` — Memory MCP knowledge graph (snapshot in git history; future session writes are local-only. To update the snapshot: `git add -f .opencode/memory.jsonl`)
+- `.opencode/memory.jsonl` — live Memory MCP knowledge graph. Do not stage, force-add, or publish it. Old tracked copies require a separate cleanup; current copies go to the private local backup.
 - Vendored skill packs: `.opencode/agent-skills/`, `.opencode/anthropic-skills/`, `.opencode/last30days-skill/`, `.opencode/vercel-agent-skills/`, `.opencode/playwright-bp-skill/`, `.opencode/github-mcp-server/`, `.opencode/node_modules/`, `.agents/`
 - Workspace backups: `.opencode/backups/` (historical snapshots, not for editing)
 
@@ -642,7 +642,7 @@ PowerShell 5.1 (`*.ps1`) accepts both LF and CRLF, so no explicit rule. Files at
 
 If a file is "real config/docs/tooling" → commit before ending the session.
 If unsure, ask: "would another agent on another machine need this file?" If yes, commit. If no, gitignore.
-If it's "knowledge graph data" (like `memory.jsonl`) → gitignore + explicit snapshot commits when meaningful.
+If it's "knowledge graph data" (like `memory.jsonl`) → private local snapshots outside Git.
 
 ### `git rm --cached` hazard (2026-08-11)
 

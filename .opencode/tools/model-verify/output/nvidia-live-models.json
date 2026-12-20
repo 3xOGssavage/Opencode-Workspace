@@ -26,18 +26,6 @@
       "owned_by": "google"
     },
     {
-      "id": "google/gemma-4-31b-it",
-      "object": "model",
-      "created": 735790403,
-      "owned_by": "google"
-    },
-    {
-      "id": "meta/muse-glimmer-30b",
-      "object": "model",
-      "created": 735790403,
-      "owned_by": "meta"
-    },
-    {
       "id": "minimaxai/minimax-m3.1-flash",
       "object": "model",
       "created": 735790403,
@@ -109,12 +97,6 @@
       "owned_by": "nvidia"
     },
     {
-      "id": "nvidia/nemotron-3-embed-1b",
-      "object": "model",
-      "created": 735790403,
-      "owned_by": "nvidia"
-    },
-    {
       "id": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
       "object": "model",
       "created": 735790403,
@@ -181,6 +163,16 @@
       "owned_by": "nvidia"
     },
     {
+      "supported_endpoints": [
+        "/v1/decisions",
+        "/v1/systemone"
+      ],
+      "id": "perplexity-ai/pplx-decider-v1.3",
+      "object": "model",
+      "created": 735790403,
+      "owned_by": "perplexity-ai"
+    },
+    {
       "id": "poolside/laguna-xs-2.1",
       "object": "model",
       "created": 735790403,
@@ -197,6 +189,18 @@
       "object": "model",
       "created": 735790403,
       "owned_by": "stepfun-ai"
+    },
+    {
+      "id": "thinkingmachines/inkling-2-mini",
+      "object": "model",
+      "created": 735790403,
+      "owned_by": "thinkingmachines"
+    },
+    {
+      "id": "thinkingmachines/inkling-2-small",
+      "object": "model",
+      "created": 735790403,
+      "owned_by": "thinkingmachines"
     },
     {
       "id": "z-ai/glm-5.3-flash",

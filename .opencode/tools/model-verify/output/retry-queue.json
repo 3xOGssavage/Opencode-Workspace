@@ -19,20 +19,6 @@
     "id": "glm-5.3-flash",
     "provider": "hcnsec",
     "probe": {
-      "error": "The operation was aborted due to timeout"
-    }
-  },
-  {
-    "id": "hy4",
-    "provider": "hcnsec",
-    "probe": {
-      "error": "The operation was aborted due to timeout"
-    }
-  },
-  {
-    "id": "kimi-k3",
-    "provider": "hcnsec",
-    "probe": {
       "status": 400,
       "ok": false,
       "error": "{\"error\":{\"message\":\"Validation: Max tokens must not exceed 1048576, got 2000000\",\"type\":\"bad_response_status_code\",\"param\":\"\",\"code\":\"bad_response_status_code\"}}"
@@ -40,38 +26,6 @@
   },
   {
     "id": "kimi-k3.1-pro",
-    "provider": "hcnsec",
-    "probe": {
-      "error": "The operation was aborted due to timeout"
-    }
-  },
-  {
-    "id": "longcat-2.5",
-    "provider": "hcnsec",
-    "probe": {
-      "error": "The operation was aborted due to timeout"
-    }
-  },
-  {
-    "id": "MiMo-V2.6-Flash",
-    "provider": "hcnsec",
-    "probe": {
-      "status": 503,
-      "ok": false,
-      "error": "{\"error\":{\"code\":\"model_not_found\",\"message\":\"No available channel for model MiMo-V2.6-Flash under group auto (distributor) (request id: 202611221207024793125298268d9d6MY7Fb1Rm)\",\"type\":\"new_api_error\"}}"
-    }
-  },
-  {
-    "id": "MiniCPM-V-4.7-35B-A3B",
-    "provider": "hcnsec",
-    "probe": {
-      "status": 400,
-      "ok": false,
-      "error": "{\"error\":{\"message\":\"The requested max_tokens (2000000) exceeds the maximum output tokens allowed for model MiniCPM-V-4.7-35B-A3B (32768)\",\"type\":\"invalid_request_error\",\"param\":\"\",\"code\":null}}"
-    }
-  },
-  {
-    "id": "MiniMax-M3.1-Flash",
     "provider": "hcnsec",
     "probe": {
       "status": 400,
@@ -92,7 +46,9 @@
     "id": "Qwen3.6-35B-A3B",
     "provider": "hcnsec",
     "probe": {
-      "error": "The operation was aborted due to timeout"
+      "status": 400,
+      "ok": false,
+      "error": "{\"error\":{\"message\":\"Validation: Max tokens must not exceed 1048576, got 2000000\",\"type\":\"bad_response_status_code\",\"param\":\"\",\"code\":\"bad_response_status_code\"}}"
     }
   },
   {
@@ -101,7 +57,7 @@
     "probe": {
       "status": 400,
       "ok": false,
-      "error": "{\"error\":{\"message\":\"Requested token count exceeds the model's maximum context length of 262144 tokens. You requested a total of 2000053 tokens: 53 tokens from the input messages and 2000000 tokens for the completion. Please reduce the number of tokens in the input messages or the completion to fit within the limit.\",\"type\":\"BadRequestError\",\"param\":\"\",\"code\":\"client_error\"}}"
+      "error": "{\"error\":{\"message\":\"Validation: Max tokens must not exceed 1048576, got 2000000\",\"type\":\"bad_response_status_code\",\"param\":\"\",\"code\":\"bad_response_status_code\"}}"
     }
   },
   {
@@ -111,6 +67,15 @@
       "status": 400,
       "ok": false,
       "error": "{\"error\":{\"message\":\"Validation: Max tokens must not exceed 1048576, got 2000000\",\"type\":\"bad_response_status_code\",\"param\":\"\",\"code\":\"bad_response_status_code\"}}"
+    }
+  },
+  {
+    "id": "qwen4-35b-a3b",
+    "provider": "hcnsec",
+    "probe": {
+      "status": 400,
+      "ok": false,
+      "error": "{\"error\":{\"message\":\"max_tokens=2000000 cannot be greater than max_model_len=1048576. Please request fewer output tokens. (parameter=max_tokens, value=2000000)\",\"type\":\"invalid_request_error\",\"param\":\"\",\"code\":null}}"
     }
   },
   {
@@ -138,6 +103,15 @@
       "status": 404,
       "ok": false,
       "error": "{\"error\":{\"message\":\"model is not found\",\"type\":\"not_found_error\",\"param\":\"\",\"code\":\"5\"}}"
+    }
+  },
+  {
+    "id": "step-5",
+    "provider": "hcnsec",
+    "probe": {
+      "status": 400,
+      "ok": false,
+      "error": "{\"error\":{\"message\":\"Validation: Max tokens must not exceed 1048576, got 2000000\",\"type\":\"bad_response_status_code\",\"param\":\"\",\"code\":\"bad_response_status_code\"}}"
     }
   },
   {
@@ -177,12 +151,36 @@
     }
   },
   {
+    "id": "muse-ember-1.1-free",
+    "provider": "aihubmix",
+    "probe": {
+      "status": 200,
+      "ok": true,
+      "usage": {
+        "prompt_tokens": 9,
+        "completion_tokens": 350,
+        "total_tokens": 359,
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0
+        },
+        "completion_tokens_details": {
+          "image_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 327
+        }
+      },
+      "model_returned": "meta/muse-ember-1.1:free"
+    }
+  },
+  {
     "id": "xiaomi-mimo-v2.6-pro-free",
     "provider": "aihubmix",
     "probe": {
       "status": 400,
       "ok": false,
-      "error": "{\"error\":{\"message\":\"Param Incorrect (tid: 2026112212082071813078346006911)\",\"type\":\"\",\"param\":\"max_tokens is too large: 2000000. This model supports at most 131072 completion tokens, whereas you provided 2000000.\",\"code\":\"400\"}}"
+      "error": "{\"error\":{\"message\":\"Param Incorrect (tid: 202612131203502015434072203899)\",\"type\":\"\",\"param\":\"max_tokens is too large: 2000000. This model supports at most 131072 completion tokens, whereas you provided 2000000.\",\"code\":\"400\"}}"
     }
   },
   {
@@ -191,7 +189,7 @@
     "probe": {
       "status": 400,
       "ok": false,
-      "error": "{\"error\":{\"message\":\"For unknown errors, please submit a request at https://console.aihubmix.com/support?category=billing or email feedback@aihubmix.com (tid: 2026112212082441064322490750873)\",\"type\":\"\",\"param\":\"\",\"code\":\"1210\"}}"
+      "error": "{\"error\":{\"message\":\"For unknown errors, please submit a request at https://console.aihubmix.com/support?category=billing or email feedback@aihubmix.com (tid: 2026121312035284665197961913005)\",\"type\":\"\",\"param\":\"\",\"code\":\"1210\"}}"
     }
   },
   {
@@ -200,7 +198,7 @@
     "probe": {
       "status": 400,
       "ok": false,
-      "error": "{\"error\":{\"message\":\"For unknown errors, please submit a request at https://console.aihubmix.com/support?category=billing or email feedback@aihubmix.com (tid: 2026112212084459307037447192631)\",\"type\":\"\",\"param\":\"\",\"code\":\"1210\"}}"
+      "error": "{\"error\":{\"message\":\"For unknown errors, please submit a request at https://console.aihubmix.com/support?category=billing or email feedback@aihubmix.com (tid: 202612131204064523819449561165)\",\"type\":\"\",\"param\":\"\",\"code\":\"1210\"}}"
     }
   },
   {
@@ -209,16 +207,7 @@
     "probe": {
       "status": 400,
       "ok": false,
-      "error": "{\"error\":{\"message\":\"Param Incorrect (tid: 2026112212090478674822865548256)\",\"type\":\"\",\"param\":\"max_tokens is too large: 2000000. This model supports at most 131072 completion tokens, whereas you provided 2000000.\",\"code\":\"400\"}}"
-    }
-  },
-  {
-    "id": "intern-s2-free",
-    "provider": "aihubmix",
-    "probe": {
-      "status": 400,
-      "ok": false,
-      "error": "{\"error\":{\"message\":\"max output tokens exceed the model's context limit (tid: 2026112212090842399470263163929)\",\"type\":\"invalid_request_error\",\"param\":\"\",\"code\":\"invalid_request_error\"}}"
+      "error": "{\"error\":{\"message\":\"Param Incorrect (tid: 2026121312041825683365930200306)\",\"type\":\"\",\"param\":\"max_tokens is too large: 2000000. This model supports at most 131072 completion tokens, whereas you provided 2000000.\",\"code\":\"400\"}}"
     }
   },
   {
@@ -227,7 +216,25 @@
     "probe": {
       "status": 400,
       "ok": false,
-      "error": "{\"error\":{\"message\":\"max output tokens exceed the model's context limit (tid: 2026112212091145799964146717150)\",\"type\":\"invalid_request_error\",\"param\":\"\",\"code\":\"invalid_request_error\"}}"
+      "error": "{\"error\":{\"message\":\"max output tokens exceed the model's context limit (tid: 2026121312042093622386934248315)\",\"type\":\"invalid_request_error\",\"param\":\"\",\"code\":\"invalid_request_error\"}}"
+    }
+  },
+  {
+    "id": "intern-s2-free",
+    "provider": "aihubmix",
+    "probe": {
+      "status": 400,
+      "ok": false,
+      "error": "{\"error\":{\"message\":\"max output tokens exceed the model's context limit (tid: 2026121312042425608275459979428)\",\"type\":\"invalid_request_error\",\"param\":\"\",\"code\":\"invalid_request_error\"}}"
+    }
+  },
+  {
+    "id": "coding-glm-5.4-free",
+    "provider": "aihubmix",
+    "probe": {
+      "status": 400,
+      "ok": false,
+      "error": "{\"error\":{\"message\":\"For unknown errors, please submit a request at https://console.aihubmix.com/support?category=billing or email feedback@aihubmix.com (tid: 2026121312042644135747996943393)\",\"type\":\"\",\"param\":\"\",\"code\":\"1210\"}}"
     }
   }
 ]

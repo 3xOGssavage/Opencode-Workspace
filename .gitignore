@@ -44,11 +44,11 @@ __pycache__/
 *.pyc
 *.pyo
 
-# Local backup state (marker file written by backup-workspace.ps1)
+# Legacy local backup marker (historical)
 /scripts/.last-backup
 
-# Memory MCP knowledge graph (snapshot in git history; future writes are local-only.
-# To update the snapshot: git add -f .opencode/memory.jsonl)
+# Live Memory MCP data. Keep snapshots outside the repository; never force-add.
+# This rule cannot make already-tracked copies private.
 /.opencode/memory.jsonl
 
 # Tavily rotator runtime state (cooldowns + dead marks, key suffixes only)

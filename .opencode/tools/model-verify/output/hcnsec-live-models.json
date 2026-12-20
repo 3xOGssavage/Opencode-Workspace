@@ -13,35 +13,15 @@
       ]
     },
     {
-      "id": "DeepSeek-V4-Flash",
-      "object": "model",
-      "created": 1626777600,
-      "owned_by": "openai",
-      "supported_endpoint_types": [
-        "openai",
-        "anthropic"
-      ]
-    },
-    {
-      "id": "DeepSeek-V4-Pro",
-      "object": "model",
-      "created": 1626777600,
-      "owned_by": "openai",
-      "supported_endpoint_types": [
-        "openai",
-        "anthropic"
-      ]
-    },
-    {
       "id": "DeepSeek-V4.1-Flash",
       "object": "model",
       "created": 1626777600,
       "owned_by": "openai",
       "supported_endpoint_types": [
         "openai",
-        "anthropic",
         "openai-response",
         "openai-response-compact",
+        "anthropic",
         "gemini",
         "openai-alpha-search"
       ]
@@ -67,71 +47,12 @@
       ]
     },
     {
-      "id": "hy4",
-      "object": "model",
-      "created": 1626777600,
-      "owned_by": "openai",
-      "supported_endpoint_types": [
-        "openai",
-        "anthropic"
-      ]
-    },
-    {
-      "id": "kimi-k3",
-      "object": "model",
-      "created": 1626777600,
-      "owned_by": "openai",
-      "supported_endpoint_types": [
-        "openai",
-        "anthropic"
-      ]
-    },
-    {
       "id": "kimi-k3.1-pro",
       "object": "model",
       "created": 1626777600,
       "owned_by": "openai",
       "supported_endpoint_types": [
-        "openai",
-        "anthropic"
-      ]
-    },
-    {
-      "id": "longcat-2.5",
-      "object": "model",
-      "created": 1626777600,
-      "owned_by": "openai",
-      "supported_endpoint_types": [
-        "openai",
-        "anthropic"
-      ]
-    },
-    {
-      "id": "MiMo-V2.6-Flash",
-      "object": "model",
-      "created": 1626777600,
-      "owned_by": "openai",
-      "supported_endpoint_types": [
         "openai"
-      ]
-    },
-    {
-      "id": "MiniCPM-V-4.7-35B-A3B",
-      "object": "model",
-      "created": 1626777600,
-      "owned_by": "openai",
-      "supported_endpoint_types": [
-        "openai"
-      ]
-    },
-    {
-      "id": "MiniMax-M3.1-Flash",
-      "object": "model",
-      "created": 1626777600,
-      "owned_by": "openai",
-      "supported_endpoint_types": [
-        "openai",
-        "anthropic"
       ]
     },
     {
@@ -172,6 +93,20 @@
       ]
     },
     {
+      "id": "qwen4-35b-a3b",
+      "object": "model",
+      "created": 1626777600,
+      "owned_by": "newapi",
+      "supported_endpoint_types": [
+        "openai",
+        "openai-response",
+        "openai-response-compact",
+        "anthropic",
+        "gemini",
+        "openai-alpha-search"
+      ]
+    },
+    {
       "id": "sensenova-6.8-flash",
       "object": "model",
       "created": 1626777600,
@@ -205,6 +140,15 @@
       "owned_by": "claude",
       "supported_endpoint_types": [
         "anthropic",
+        "openai"
+      ]
+    },
+    {
+      "id": "step-5",
+      "object": "model",
+      "created": 1626777600,
+      "owned_by": "openai",
+      "supported_endpoint_types": [
         "openai"
       ]
     },
