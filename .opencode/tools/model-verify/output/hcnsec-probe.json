@@ -11,9 +11,7 @@
     "cache": null,
     "live": true,
     "probe": {
-      "status": 400,
-      "ok": false,
-      "error": "{\"error\":{\"message\":\"Validation: Max tokens must not exceed 1048576, got 2000000\",\"type\":\"bad_response_status_code\",\"param\":\"\",\"code\":\"bad_response_status_code\"}}"
+      "error": "The operation was aborted due to timeout"
     }
   },
   {
@@ -30,7 +28,7 @@
     "probe": {
       "status": 503,
       "ok": false,
-      "error": "{\"error\":{\"code\":\"model_not_found\",\"message\":\"No available channel for model Kimi-K2.6 under group auto (distributor) (request id: 202612131200073288054478268d9d6cCc2HNei)\",\"type\":\"new_api_error\"}}"
+      "error": "{\"error\":{\"code\":\"model_not_found\",\"message\":\"No available channel for model Kimi-K2.6 under group auto (distributor) (request id: 202612201200285176300278268d9d6Cq9G7zcO)\",\"type\":\"new_api_error\"}}"
     }
   },
   {
@@ -47,7 +45,7 @@
     "probe": {
       "status": 503,
       "ok": false,
-      "error": "{\"error\":{\"code\":\"model_not_found\",\"message\":\"No available channel for model MiniMax-M3 under group auto (distributor) (request id: 202612131200085798199098268d9d6RMZ8JskU)\",\"type\":\"new_api_error\"}}"
+      "error": "{\"error\":{\"code\":\"model_not_found\",\"message\":\"No available channel for model MiniMax-M3 under group auto (distributor) (request id: 202612201200309602890248268d9d6KxHsKZuF)\",\"type\":\"new_api_error\"}}"
     }
   },
   {
@@ -64,7 +62,7 @@
     "probe": {
       "status": 503,
       "ok": false,
-      "error": "{\"error\":{\"code\":\"model_not_found\",\"message\":\"No available channel for model DeepSeek-V4-Flash under group auto (distributor) (request id: 202612131200104620191738268d9d6nMW46EeG)\",\"type\":\"new_api_error\"}}"
+      "error": "{\"error\":{\"code\":\"model_not_found\",\"message\":\"No available channel for model DeepSeek-V4-Flash under group auto (distributor) (request id: 202612201200323431283068268d9d6Y3f9guC3)\",\"type\":\"new_api_error\"}}"
     }
   },
   {
@@ -81,7 +79,7 @@
     "probe": {
       "status": 503,
       "ok": false,
-      "error": "{\"error\":{\"code\":\"model_not_found\",\"message\":\"No available channel for model DeepSeek-V4-Pro under group auto (distributor) (request id: 202612131200117685644558268d9d6j1YsffFt)\",\"type\":\"new_api_error\"}}"
+      "error": "{\"error\":{\"code\":\"model_not_found\",\"message\":\"No available channel for model DeepSeek-V4-Pro under group auto (distributor) (request id: 202612201200345212355938268d9d6aBrUoi63)\",\"type\":\"new_api_error\"}}"
     }
   },
   {
@@ -98,7 +96,7 @@
     "probe": {
       "status": 503,
       "ok": false,
-      "error": "{\"error\":{\"code\":\"model_not_found\",\"message\":\"No available channel for model kat-coder-pro-v2.5 under group auto (distributor) (request id: 202612131200136925292658268d9d6wA2yCk6u)\",\"type\":\"new_api_error\"}}"
+      "error": "{\"error\":{\"code\":\"model_not_found\",\"message\":\"No available channel for model kat-coder-pro-v2.5 under group auto (distributor) (request id: 202612201200371946252258268d9d6PgrCbiqB)\",\"type\":\"new_api_error\"}}"
     }
   },
   {
@@ -115,7 +113,7 @@
     "probe": {
       "status": 503,
       "ok": false,
-      "error": "{\"error\":{\"code\":\"model_not_found\",\"message\":\"No available channel for model sensenova-6.7-flash-lite under group auto (distributor) (request id: 202612131200149381484328268d9d6qiqICpaw)\",\"type\":\"new_api_error\"}}"
+      "error": "{\"error\":{\"code\":\"model_not_found\",\"message\":\"No available channel for model sensenova-6.7-flash-lite under group auto (distributor) (request id: 202612201200416992657918268d9d667rMWWRN)\",\"type\":\"new_api_error\"}}"
     }
   },
   {
@@ -132,7 +130,7 @@
     "probe": {
       "status": 503,
       "ok": false,
-      "error": "{\"error\":{\"code\":\"model_not_found\",\"message\":\"No available channel for model step-3.7-flash under group auto (distributor) (request id: 202612131200161853583998268d9d6PL8f9AX2)\",\"type\":\"new_api_error\"}}"
+      "error": "{\"error\":{\"code\":\"model_not_found\",\"message\":\"No available channel for model step-3.7-flash under group auto (distributor) (request id: 202612201200438022147088268d9d66LHU4sCp)\",\"type\":\"new_api_error\"}}"
     }
   },
   {
@@ -149,7 +147,7 @@
     "probe": {
       "status": 503,
       "ok": false,
-      "error": "{\"error\":{\"code\":\"model_not_found\",\"message\":\"No available channel for model step-router-v1 under group auto (distributor) (request id: 202612131200174330001128268d9d6XYHiYilb)\",\"type\":\"new_api_error\"}}"
+      "error": "{\"error\":{\"code\":\"model_not_found\",\"message\":\"No available channel for model step-router-v1 under group auto (distributor) (request id: 202612201200451213940998268d9d6CfJ8rbtC)\",\"type\":\"new_api_error\"}}"
     }
   },
   {
@@ -162,23 +160,11 @@
       }
     },
     "cache": null,
-    "live": true,
+    "live": false,
     "probe": {
-      "status": 200,
-      "ok": true,
-      "usage": {
-        "cached_tokens": 1376,
-        "prompt_tokens": 1388,
-        "completion_tokens": 25,
-        "total_tokens": 1413,
-        "prompt_tokens_details": {
-          "cached_tokens": 1376
-        },
-        "completion_tokens_details": {
-          "reasoning_tokens": 0
-        }
-      },
-      "model_returned": "stepaudio-2.5-chat"
+      "status": 503,
+      "ok": false,
+      "error": "{\"error\":{\"code\":\"model_not_found\",\"message\":\"No available channel for model stepaudio-2.5-chat under group auto (distributor) (request id: 202612201200465314896608268d9d62VJXYrkT)\",\"type\":\"new_api_error\"}}"
     }
   },
   {
@@ -195,7 +181,7 @@
     "probe": {
       "status": 503,
       "ok": false,
-      "error": "{\"error\":{\"code\":\"model_not_found\",\"message\":\"No available channel for model glm-4.5-air under group auto (distributor) (request id: 202612131200202800430058268d9d6LkHSXhSR)\",\"type\":\"new_api_error\"}}"
+      "error": "{\"error\":{\"code\":\"model_not_found\",\"message\":\"No available channel for model glm-4.5-air under group auto (distributor) (request id: 202612201200494367462438268d9d6xe7I8x5D)\",\"type\":\"new_api_error\"}}"
     }
   },
   {
@@ -214,8 +200,8 @@
       "ok": true,
       "usage": {
         "prompt_tokens": 68,
-        "completion_tokens": 73,
-        "total_tokens": 141,
+        "completion_tokens": 66,
+        "total_tokens": 134,
         "usage_semantic": "openai",
         "usage_source": "anthropic",
         "billing_usage": {
@@ -225,7 +211,7 @@
             "input_tokens": 4,
             "cache_creation_input_tokens": 0,
             "cache_read_input_tokens": 64,
-            "output_tokens": 73,
+            "output_tokens": 66,
             "claude_cache_creation_5_m_tokens": 0,
             "claude_cache_creation_1_h_tokens": 0
           }

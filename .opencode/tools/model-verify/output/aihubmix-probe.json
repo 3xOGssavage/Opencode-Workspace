@@ -13,7 +13,7 @@
     "probe": {
       "status": 400,
       "ok": false,
-      "error": "{\"error\":{\"message\":\"For unknown errors, please submit a request at https://console.aihubmix.com/support?category=billing or email feedback@aihubmix.com (tid: 2026121312002733208395986197046)\",\"type\":\"\",\"param\":\"\",\"code\":\"1210\"}}"
+      "error": "{\"error\":{\"message\":\"For unknown errors, please submit a request at https://console.aihubmix.com/support?category=billing or email feedback@aihubmix.com (tid: 2026122012005444135916706363653)\",\"type\":\"\",\"param\":\"\",\"code\":\"1210\"}}"
     }
   },
   {
@@ -30,7 +30,7 @@
     "probe": {
       "status": 400,
       "ok": false,
-      "error": "{\"error\":{\"message\":\"For unknown errors, please submit a request at https://console.aihubmix.com/support?category=billing or email feedback@aihubmix.com (tid: 2026121312004274584070611846201)\",\"type\":\"\",\"param\":\"\",\"code\":\"1210\"}}"
+      "error": "{\"error\":{\"message\":\"For unknown errors, please submit a request at https://console.aihubmix.com/support?category=billing or email feedback@aihubmix.com (tid: 2026122012011061451137103353199)\",\"type\":\"\",\"param\":\"\",\"code\":\"1210\"}}"
     }
   },
   {
@@ -85,7 +85,7 @@
     "probe": {
       "status": 400,
       "ok": false,
-      "error": "{\"error\":{\"message\":\"For unknown errors, please submit a request at https://console.aihubmix.com/support?category=billing or email feedback@aihubmix.com (tid: 2026121312005690905591815292845)\",\"type\":\"\",\"param\":\"\",\"code\":\"1210\"}}"
+      "error": "{\"error\":{\"message\":\"For unknown errors, please submit a request at https://console.aihubmix.com/support?category=billing or email feedback@aihubmix.com (tid: 2026122012012530041220059113081)\",\"type\":\"\",\"param\":\"\",\"code\":\"1210\"}}"
     }
   },
   {
@@ -144,7 +144,7 @@
     "probe": {
       "status": 400,
       "ok": false,
-      "error": "{\"error\":{\"message\":\"For unknown errors, please submit a request at https://console.aihubmix.com/support?category=billing or email feedback@aihubmix.com (tid: 202612131201131037654892086541)\",\"type\":\"\",\"param\":\"\",\"code\":\"1210\"}}"
+      "error": "{\"error\":{\"message\":\"For unknown errors, please submit a request at https://console.aihubmix.com/support?category=billing or email feedback@aihubmix.com (tid: 2026122012014042220817176026463)\",\"type\":\"\",\"param\":\"\",\"code\":\"1210\"}}"
     }
   },
   {
@@ -161,7 +161,7 @@
     "probe": {
       "status": 400,
       "ok": false,
-      "error": "{\"error\":{\"message\":\"For unknown errors, please submit a request at https://console.aihubmix.com/support?category=billing or email feedback@aihubmix.com (tid: 2026121312012655335918876354733)\",\"type\":\"\",\"param\":\"\",\"code\":\"1210\"}}"
+      "error": "{\"error\":{\"message\":\"For unknown errors, please submit a request at https://console.aihubmix.com/support?category=billing or email feedback@aihubmix.com (tid: 202612201201543467964576553760)\",\"type\":\"\",\"param\":\"\",\"code\":\"1210\"}}"
     }
   },
   {
@@ -174,11 +174,11 @@
       "name": "Coding Kimi K3 (free)"
     },
     "cache": null,
-    "live": true,
+    "live": false,
     "probe": {
-      "status": 429,
+      "status": 404,
       "ok": false,
-      "error": "{\"error\":{\"message\":\"Model coding-kimi-k3-free rate limited by provider – contact support to request higher concurrency or try again later. (tid: 2026121312014014046804208746412)\",\"type\":\"exceeded_current_quota_error\",\"param\":\"\",\"code\":null}}"
+      "error": "{\"error\":{\"code\":\"model_retired\",\"message\":\"The model coding-kimi-k3-free has been retired and is no longer available. (tid: 2026122012020794266817188686798)\",\"type\":\"Aihubmix_api_error\"}}"
     }
   },
   {
@@ -195,7 +195,7 @@
     "probe": {
       "status": 400,
       "ok": false,
-      "error": "{\"error\":{\"message\":\"invalid params, model[MiniMax-M2.1] does not support max tokens > 196608 (2013) (tid: 2026121312014180447778423967724)\",\"type\":\"bad_request_error\",\"param\":\"\",\"code\":null}}"
+      "error": "{\"error\":{\"message\":\"invalid params, model[MiniMax-M2.1] does not support max tokens > 196608 (2013) (tid: 202612201202095464376555405784)\",\"type\":\"bad_request_error\",\"param\":\"\",\"code\":null}}"
     }
   },
   {
@@ -212,7 +212,7 @@
     "probe": {
       "status": 400,
       "ok": false,
-      "error": "{\"error\":{\"message\":\"invalid params, model[MiniMax-M2.5] does not support max tokens > 196608 (2013) (tid: 2026121312014316711932469391131)\",\"type\":\"bad_request_error\",\"param\":\"\",\"code\":null}}"
+      "error": "{\"error\":{\"message\":\"invalid params, model[MiniMax-M2.5] does not support max tokens > 196608 (2013) (tid: 2026122012021026888260073753334)\",\"type\":\"bad_request_error\",\"param\":\"\",\"code\":null}}"
     }
   },
   {
@@ -263,7 +263,7 @@
     "probe": {
       "status": 400,
       "ok": false,
-      "error": "{\"error\":{\"message\":\"invalid params, model[MiniMax-M2.7] does not support max tokens > 196608 (2013) (tid: 2026121312014449050638993315578)\",\"type\":\"bad_request_error\",\"param\":\"\",\"code\":null}}"
+      "error": "{\"error\":{\"message\":\"invalid params, model[MiniMax-M2.7] does not support max tokens > 196608 (2013) (tid: 2026122012021180418124686593990)\",\"type\":\"bad_request_error\",\"param\":\"\",\"code\":null}}"
     }
   },
   {
@@ -280,7 +280,7 @@
     "probe": {
       "status": 400,
       "ok": false,
-      "error": "{\"error\":{\"message\":\"invalid params, model[MiniMax-M2.5] does not support max tokens > 196608 (2013) (tid: 2026121312014582747629231139958)\",\"type\":\"bad_request_error\",\"param\":\"\",\"code\":null}}"
+      "error": "{\"error\":{\"message\":\"invalid params, model[MiniMax-M2.5] does not support max tokens > 196608 (2013) (tid: 20261220120213716930111816392)\",\"type\":\"bad_request_error\",\"param\":\"\",\"code\":null}}"
     }
   }
 ]

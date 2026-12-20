@@ -19,9 +19,9 @@
       "owned_by": "openai",
       "supported_endpoint_types": [
         "openai",
+        "anthropic",
         "openai-response",
         "openai-response-compact",
-        "anthropic",
         "gemini",
         "openai-alpha-search"
       ]
@@ -52,7 +52,18 @@
       "created": 1626777600,
       "owned_by": "openai",
       "supported_endpoint_types": [
-        "openai"
+        "openai",
+        "anthropic"
+      ]
+    },
+    {
+      "id": "MiniMax-M3.1-Flash",
+      "object": "model",
+      "created": 1626777600,
+      "owned_by": "openai",
+      "supported_endpoint_types": [
+        "openai",
+        "anthropic"
       ]
     },
     {
@@ -96,18 +107,13 @@
       "id": "qwen4-35b-a3b",
       "object": "model",
       "created": 1626777600,
-      "owned_by": "newapi",
+      "owned_by": "openai",
       "supported_endpoint_types": [
-        "openai",
-        "openai-response",
-        "openai-response-compact",
-        "anthropic",
-        "gemini",
-        "openai-alpha-search"
+        "openai"
       ]
     },
     {
-      "id": "sensenova-6.8-flash",
+      "id": "sensenova-6.9-flash",
       "object": "model",
       "created": 1626777600,
       "owned_by": "openai",
@@ -116,16 +122,7 @@
       ]
     },
     {
-      "id": "sensenova-6.8-flash-lite",
-      "object": "model",
-      "created": 1626777600,
-      "owned_by": "openai",
-      "supported_endpoint_types": [
-        "openai"
-      ]
-    },
-    {
-      "id": "sensenova-u1.5-lite",
+      "id": "sensenova-u1.6-lite",
       "object": "model",
       "created": 1626777600,
       "owned_by": "openai",
@@ -145,51 +142,6 @@
     },
     {
       "id": "step-5",
-      "object": "model",
-      "created": 1626777600,
-      "owned_by": "openai",
-      "supported_endpoint_types": [
-        "openai"
-      ]
-    },
-    {
-      "id": "step-5-preview",
-      "object": "model",
-      "created": 1626777600,
-      "owned_by": "openai",
-      "supported_endpoint_types": [
-        "openai"
-      ]
-    },
-    {
-      "id": "stepaudio-2.5-asr",
-      "object": "model",
-      "created": 1626777600,
-      "owned_by": "openai",
-      "supported_endpoint_types": [
-        "openai"
-      ]
-    },
-    {
-      "id": "stepaudio-2.5-chat",
-      "object": "model",
-      "created": 1626777600,
-      "owned_by": "openai",
-      "supported_endpoint_types": [
-        "openai"
-      ]
-    },
-    {
-      "id": "stepaudio-2.5-realtime",
-      "object": "model",
-      "created": 1626777600,
-      "owned_by": "openai",
-      "supported_endpoint_types": [
-        "openai"
-      ]
-    },
-    {
-      "id": "stepaudio-2.5-tts",
       "object": "model",
       "created": 1626777600,
       "owned_by": "openai",

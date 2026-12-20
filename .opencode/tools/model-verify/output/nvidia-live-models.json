@@ -32,12 +32,6 @@
       "owned_by": "minimaxai"
     },
     {
-      "id": "mistralai/mistral-large-4-1t-a52b",
-      "object": "model",
-      "created": 735790403,
-      "owned_by": "mistralai"
-    },
-    {
       "id": "moonshotai/kimi-k3.1-pro",
       "object": "model",
       "created": 735790403,
@@ -115,7 +109,11 @@
       "owned_by": "nvidia"
     },
     {
-      "id": "nvidia/nemotron-3.5-content-safety",
+      "supported_endpoints": [
+        "/v1/decisions",
+        "/v1/systemone"
+      ],
+      "id": "nvidia/nemotron-3.5-decision-8b",
       "object": "model",
       "created": 735790403,
       "owned_by": "nvidia"
@@ -177,6 +175,17 @@
       "object": "model",
       "created": 735790403,
       "owned_by": "poolside"
+    },
+    {
+      "id": "qwen/qwen4-35b-a3b",
+      "object": "model",
+      "created": 735790403,
+      "owned_by": "qwen",
+      "context_window": 1048576,
+      "model_type": "vlm",
+      "supports_structured_output": true,
+      "supports_thinking": true,
+      "supports_tools": true
     },
     {
       "id": "snowflake/arctic-embed-l",

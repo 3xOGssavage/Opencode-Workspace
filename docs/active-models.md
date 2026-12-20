@@ -14,10 +14,10 @@ This document tracks the **health and availability** of model providers configur
 ## Snapshot
 | Provider           | API Base                          | Status | Latency | Models Verified | Last Checked       |
 | ------------------ | --------------------------------- | ------ | ------- | --------------- | ------------------ |
-| `ollama-cloud` | `https://ollama.com/v1` | Healthy | 751ms | 27 | 2026-12-13 17:00 |
-| `hcnsec` | `https://api.hcnsec.cn/v1` | Healthy | 2041ms | 20 | 2026-12-13 17:00 |
-| `google` | `https://generativelanguage.googleapis.com/v1beta` | Healthy | 505ms | 50 | 2026-12-13 17:00 |
-| `opencode-go` | `https://opencode.ai/zen/v1` | Healthy | 1188ms | 120 | 2026-12-13 17:00 |
+| `ollama-cloud` | `https://ollama.com/v1` | Healthy | 754ms | 29 | 2026-12-20 17:00 |
+| `hcnsec` | `https://api.hcnsec.cn/v1` | Unreachable | 5508ms | 0 | 2026-12-20 17:00 |
+| `google` | `https://generativelanguage.googleapis.com/v1beta` | Healthy | 550ms | 50 | 2026-12-20 17:00 |
+| `opencode-go` | `https://opencode.ai/zen/v1` | Healthy | 925ms | 140 | 2026-12-20 17:00 |
 ## Models per Provider
 
 ### `ollama-cloud` (retained; minimax-m3 billing-blocked, denylisted)
