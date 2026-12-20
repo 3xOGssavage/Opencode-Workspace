@@ -1,0 +1,9 @@
+node_modules
+package.json
+package-lock.json
+bun.lock
+.gitignore
+images/
+!plugins/opencode-notify/package.json
+!plugins/opencode-notify/package-lock.json
+!plugins/opencode-notify/.gitignore

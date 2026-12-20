@@ -1,0 +1,9 @@
+{
+  "name": "opencode-notify-local",
+  "version": "0.3.1-local.1",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "powertoast": "3.0.0"
+  }
+}
