@@ -4367,10 +4367,6 @@
           "chrome-devtools-mcp@latest"
         ]
       },
-      "sentry": {
-        "type": "remote",
-        "url": "https://mcp.sentry.dev/mcp"
-      },
       "supabase": {
         "type": "remote",
         "url": "https://mcp.supabase.com/mcp?features=database,docs,debugging,development,functions,storage&read_only=true",

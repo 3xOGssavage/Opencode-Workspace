@@ -17,9 +17,13 @@ Phases 0–6). This note is the runbook for the one remaining test + rollback.
 - Plugins live: superpowers (SHA `522986d…`), envsitter-guard 0.1.1,
   ponytail 5.4.0 (workspace); slim 3.0.9 + auto-vision 1.1.0 (global);
   local ports `.opencode/plugins/opencode-eyesight` + `opencode-notify`.
-- MCPs: 16/17 connected (`mcp list`). **Sentry = needs_auth** (user chose
-  skip 2026-12-21). To fix later: `opencode mcp auth sentry`, approve in
-  browser, re-run `opencode mcp list`.
+- MCPs: 16 in config, all connected (`mcp list`; slim adds `gh_grep` at
+  runtime). **Sentry REMOVED 2026-12-21** (user decision after evidence
+  review: portal SDK wiring exists but no DSN set in Vercel env → dormant;
+  MCP entry deleted from `mcp.servers`, backup
+  `.opencode/backups/pre-v2-final-2026-12-21/opencode.json.pre-sentry-removal`).
+  To revive later: set `NEXT_PUBLIC_SENTRY_DSN` in Vercel dashboard, re-add
+  the MCP entry, `opencode mcp auth sentry`.
 - Git (branch `fix/neocoder-eval-runner`): freeze `9c3b115`, pins `1932e84`,
   ports `e965bf2`, conversion `4bdc5ac` — all pushed. Finish-plan commit on
   top of `4bdc5ac` (see git log).
@@ -59,7 +63,9 @@ while sub-projects need them for inheritance. Today's running service
    union of workspace+global plugins at runtime; static list may omit
    global entries — Tab/ping is the runtime proof).
 4. From `F:\CD\Opencode\Projects\smoke-test`: `opencode mcp list` → expect
-   same 17 (16 connected + sentry needs_auth). Proves inheritance path.
+   all 16 connected (Sentry removed 2026-12-21). Proves inheritance path.
+   Note: CLI-started services may show none here while TUI windows in the
+   folder work fine (proven 2026-12-21) — TUI runtime is ground truth.
 5. Desktop app: open, confirm v2.6.6 + same session list.
 6. Dispatch `fixer` tiny write-test → must be DENIED (lock-back still live
    after restart). Dispatch `explorer` git-log → must succeed.
